@@ -225,7 +225,7 @@ Ditulis Nafis di `css/dasar.css`. Pakai kelas ini, jangan membuat versi sendiri.
 ## 6. Folder dan file
 
 ```
-fp-pweb-trackits-kel7/
+fp-pweb-trackiqits-kel7/
 ├── index.html            Beranda                                  Nafis
 ├── produk.html           Produk                                   Nafis
 ├── cara-kerja.html       Cara kerja                               Daniel
@@ -324,8 +324,8 @@ Templat `<head>`. Salin, lalu ganti bagian yang ditandai `…`:
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="… · TrackIQ ITS">
   <meta property="og:description" content="…">
-  <meta property="og:url" content="https://alkhalifi-nfs.github.io/fp-pweb-trackits-kel7/….html">
-  <meta property="og:image" content="https://alkhalifi-nfs.github.io/fp-pweb-trackits-kel7/img/og-image.png">
+  <meta property="og:url" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiqits-kel7/….html">
+  <meta property="og:image" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiqits-kel7/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo TrackIQ ITS dan jejak lintasan Sirkuit ITS">
@@ -340,7 +340,7 @@ Templat `<head>`. Salin, lalu ganti bagian yang ditandai `…`:
 </head>
 ```
 
-- `og:description` sama dengan meta description. `og:url` Beranda adalah `https://alkhalifi-nfs.github.io/fp-pweb-trackits-kel7/`.
+- `og:description` sama dengan meta description. `og:url` Beranda adalah `https://alkhalifi-nfs.github.io/fp-pweb-trackiqits-kel7/`.
 - **Header dan footer sama persis di semua halaman.** Salin dari `index.html`. Yang berbeda hanya `aria-current="page"` pada menu halaman yang sedang dibuka.
 - **Header:** logo teks "TrackIQ ITS" ke `index.html`, menu (Produk, Cara kerja, Sesi, Rekor, Live dengan titik hijau, Kontak), tautan Masuk tim, dan tombol Pesan unit. Di HP, menu dibuka dengan tombol menu (`js/menu.js`), dan Masuk tim ada di dalam menu.
 - **Footer:** logo dan keterangan TrackIQ ITS; daftar Halaman (Beranda, Produk, Cara kerja, Sesi, Rekor, Live, Pesan unit, Masuk tim); Kontak (WhatsApp, email, Instagram); Lokasi (alamat); lalu baris bawah footer dari [bagian 4](#4-fakta-resmi).
@@ -596,8 +596,8 @@ Dosen memeriksa riwayat commit setiap anggota, jadi setiap orang meng-commit pek
 2. Clone repo:
 
    ```
-   git clone https://github.com/alkhalifi-nfs/fp-pweb-trackits-kel7.git
-   cd fp-pweb-trackits-kel7
+   git clone https://github.com/alkhalifi-nfs/fp-pweb-trackiqits-kel7.git
+   cd fp-pweb-trackiqits-kel7
    ```
 
 3. Atur nama dan email. Email harus sama dengan email akun GitHub-mu. Kalau berbeda, commit-mu tidak tercatat di profilmu.
