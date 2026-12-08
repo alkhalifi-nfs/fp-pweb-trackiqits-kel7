@@ -6,6 +6,7 @@
    Isi file:
     1. Hero
     2. Penggaris 0–400 m
+    3. Yang direkam tiap run
    ============================================================= */
 
 
@@ -158,5 +159,86 @@
 
   .penggaris-label {
     margin-top: 10px;
+  }
+}
+
+
+/* 3. Yang direkam tiap run ------------------------------------ */
+
+/* "Yang direkam tiap run": nama data dan grafik kecilnya */
+.rekam {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--aspal-600);
+}
+
+.rekam-daftar {
+  margin-top: 8px;
+}
+
+.rekam-daftar li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--aspal-600);
+}
+
+.rekam-daftar li:last-child {
+  border-bottom: 0;
+}
+
+.rekam-daftar h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.rekam-daftar p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--warna-redup);
+}
+
+.rekam-daftar img {
+  flex: none;
+  width: 128px;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .rekam {
+    margin-top: 72px;
+  }
+
+  .rekam-daftar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 24px;
+  }
+
+  .rekam-daftar li {
+    display: block;
+    padding: 0 24px;
+    border-bottom: 0;
+    border-left: 1px solid var(--aspal-600);
+  }
+
+  .rekam-daftar li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .rekam-daftar p {
+    margin-top: 6px;
+  }
+
+  .rekam-daftar img {
+    width: 100%;
+    max-width: 180px;
+    margin-top: 16px;
   }
 }
