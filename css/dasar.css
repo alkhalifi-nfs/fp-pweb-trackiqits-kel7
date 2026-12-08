@@ -20,6 +20,7 @@
    12. Kartu Live
    13. Tabel banding
    14. Alur
+   15. Daftar kontak
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -1346,5 +1347,53 @@ h3 {
 
   .alur p {
     max-width: 232px;
+  }
+}
+
+
+/* 15. Daftar kontak ------------------------------------------- */
+
+/* Daftar kontak: nama di kiri, isi di kanan */
+.daftar-kontak div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--beton-300);
+}
+
+.daftar-kontak div:last-child {
+  border-bottom: 0;
+}
+
+.daftar-kontak dt {
+  color: var(--redup-terang);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.daftar-kontak dd {
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.daftar-kontak dd a {
+  text-decoration: none;
+}
+
+.daftar-kontak dd a:hover {
+  text-decoration: underline;
+}
+
+.daftar-kontak dd .catatan {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+@media (min-width: 1024px) {
+  .daftar-kontak div {
+    grid-template-columns: 116px 1fr;
+    padding: 18px 0;
   }
 }
