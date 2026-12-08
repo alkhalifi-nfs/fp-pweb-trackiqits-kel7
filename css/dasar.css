@@ -14,6 +14,7 @@
     6. Header dan menu
     7. Footer
     8. Judul halaman
+    9. Label Live, pil, dan lencana
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -804,4 +805,52 @@ h3 {
   .bagian-sambung {
     padding-top: 48px;
   }
+}
+
+
+/* 9. Label Live, pil, dan lencana ----------------------------- */
+
+/* Label "Live" dengan titik hijau */
+.label-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.label-live .titik-live {
+  width: 10px;
+  height: 10px;
+}
+
+/* Pil: label kecil dengan sudut bulat penuh */
+.pil {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.pil-redup {
+  background: var(--aspal-700);
+  color: var(--redup-gelap);
+}
+
+/* Lencana oranye, misalnya "Sesi #09". Di daftar sesi lencana ini
+   juga menjadi judul (h2), jadi huruf judulnya dikembalikan ke huruf teks. */
+.lencana {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--oranye);
+  color: var(--aspal-900);
+  font-family: var(--huruf-teks);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  text-transform: none;
 }
