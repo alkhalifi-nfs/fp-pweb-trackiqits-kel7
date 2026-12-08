@@ -23,6 +23,7 @@
    15. Daftar kontak
    16. Peta rekor
    17. Ajakan
+   18. Kartu produk
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -1500,5 +1501,76 @@ h3 {
     grid-template-columns: 1fr 360px;
     gap: 64px;
     align-items: start;
+  }
+}
+
+
+/* 18. Kartu produk -------------------------------------------- */
+
+/* Kartu produk: gambar ilustrasi di atas, isi di bawah */
+.kartu-produk {
+  display: flex;
+  flex-direction: column;
+  background: var(--marka);
+}
+
+.kartu-produk.latar-oranye {
+  background: var(--oranye);
+}
+
+.kartu-produk-gambar {
+  background: var(--aspal-800);
+}
+
+.kartu-produk-gambar img {
+  width: 100%;
+  height: auto;
+}
+
+.kartu-produk-isi {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 24px;
+}
+
+.kartu-produk-isi .pil {
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+
+.kartu-produk-isi > p:not(.harga) {
+  margin-top: 12px;
+  color: var(--warna-redup);
+}
+
+.kartu-produk .harga {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.kartu-produk .daftar-kotak {
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+/* Tombol selalu di dasar kartu, walau isi kartu tidak sama panjang */
+.kartu-produk .tombol {
+  margin-top: auto;
+}
+
+@media (min-width: 1024px) {
+  .kartu-produk-isi {
+    padding: 28px;
+  }
+
+  .kartu-produk .daftar-kotak {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .kartu-produk .daftar-kotak li::before {
+    top: 7px;
   }
 }
