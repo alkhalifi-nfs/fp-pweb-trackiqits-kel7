@@ -17,6 +17,7 @@
     9. Label Live, pil, dan lencana
    10. Daftar kotak dan harga
    11. Struk
+   12. Kartu Live
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -1007,5 +1008,154 @@ h3 {
 
   .struk-baris {
     padding: 20px 0;
+  }
+}
+
+
+/* 12. Kartu Live ---------------------------------------------- */
+
+/* Kartu Live: contoh tampilan halaman Live */
+.kartu-live {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  --warna-fokus: var(--oranye);
+}
+
+.kartu-live-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.kartu-live-kecepatan {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;   /* angka sama lebar agar tidak bergoyang */
+}
+
+.kartu-live-kecepatan b {
+  font-family: var(--huruf-judul);
+  font-size: 154px;   /* Numeral/XXL versi HP */
+  line-height: 136px;
+  font-weight: 900;
+}
+
+.kartu-live-kecepatan span {
+  margin-bottom: 8px;
+  color: var(--redup-gelap);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Grafik kecepatan dengan label 60 ft di atasnya */
+.grafik {
+  position: relative;
+  margin-top: 8px;
+}
+
+.grafik img,
+.grafik svg {
+  width: 100%;
+  height: auto;
+}
+
+.grafik-label {
+  position: absolute;
+  left: 33%;
+  bottom: 10%;
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Tiga angka kecil di bawah grafik, dipisah garis tegak */
+.statistik {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.statistik div {
+  padding-left: 12px;
+  border-left: 1px solid var(--aspal-600);
+}
+
+.statistik div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.statistik dt {
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.statistik dd {
+  color: var(--redup-gelap);
+  font-size: 12px;
+}
+
+.statistik b {
+  font-family: var(--huruf-judul);
+  font-size: 34px;
+  line-height: 36px;
+  font-weight: 800;
+  color: var(--putih);
+}
+
+@media (min-width: 1024px) {
+  .kartu-live {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .kartu-live-kecepatan {
+    margin-top: 14px;
+  }
+
+  .kartu-live-kecepatan b {
+    font-size: 200px;
+    line-height: 176px;
+  }
+
+  .grafik {
+    margin-top: 26px;
+  }
+
+  .statistik {
+    margin-top: 14px;
+  }
+
+  .kartu-live-kecepatan span {
+    font-size: 16px;
+  }
+
+  .grafik-label {
+    font-size: 13px;
+  }
+
+  .statistik div {
+    padding-left: 16px;
+  }
+
+  .statistik dt {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .statistik dd {
+    font-size: 15px;
+  }
+
+  .statistik b {
+    font-size: 44px;
+    line-height: 44px;
   }
 }
