@@ -6,7 +6,7 @@ Dokumen ini acuan bersama tim. Setiap anggota membacanya sebelum mulai menulis k
 
 **Tiga aturan utama**
 
-1. Kalau kode berbeda dengan plan ini, plan ini yang benar. Perbaiki kodenya, atau ubah plan lewat pull request yang disetujui anggota lain.
+1. Kalau kode berbeda dengan plan ini, plan ini yang benar. Perbaiki kodenya, atau ubah plan lewat pull request, lalu kabari tim di grup.
 2. Kontak, harga, dan angka sesi hanya disalin dari [4. Fakta resmi](#4-fakta-resmi). Jangan mengetik dari ingatan.
 3. Hal yang belum pasti ada di [12. Menunggu konfirmasi](#12-menunggu-konfirmasi). Jangan menebak.
 
@@ -53,10 +53,10 @@ Dokumen ini acuan bersama tim. Setiap anggota membacanya sebelum mulai menulis k
 | **Pisnur** | Kontak, Pesan unit, dan gaya formulir | `kontak.html`, `css/kontak.css`, `js/kontak.js`, `pesan.html`, `css/pesan.css`, `js/pesan.js`, `css/formulir.css` |
 
 - Setiap anggota menulis, menguji, dan menjelaskan file miliknya sendiri saat ujian lisan.
-- Jangan mengubah file milik anggota lain. Kalau butuh perubahan, bilang ke pemiliknya, atau buat pull request kecil dan minta pemiliknya me-review.
+- Jangan mengubah file milik anggota lain. Kalau butuh perubahan, bilang ke pemiliknya di grup supaya dia yang mengubahnya.
 - Tag `<head>` (judul, meta description, Open Graph) di setiap halaman ditulis pemilik halaman itu dengan templat di [bagian 7](#7-aturan-menulis-kode).
 - Pengaturan repo (mengundang anggota, GitHub Pages) hanya bisa dilakukan pemilik repo, yaitu Nafis.
-- Reviewer pull request bergilir: kode Nafis di-review Daniel, kode Daniel di-review Pisnur, kode Pisnur di-review Nafis.
+- Tidak ada review wajib. Setiap anggota memeriksa sendiri pull request-nya, lalu langsung me-merge-nya ([bagian 10](#setiap-mengerjakan-bagian-baru)).
 
 ## 3. Tahapan kerja
 
@@ -379,7 +379,7 @@ Templat `<head>`. Salin, lalu ganti bagian yang ditandai `…`:
 
 ## 8. Spesifikasi halaman
 
-Kolom "Latar" berisi kelas latar bagian itu. Teks lengkap Beranda, Produk, dan Pesan unit ada di Figma. Halaman lain belum ada di Figma, jadi rancangan di bawah adalah usulan yang perlu disetujui tim ([bagian 12](#12-menunggu-konfirmasi)).
+Kolom "Latar" berisi kelas latar bagian itu. Teks lengkap Beranda, Produk, dan Pesan unit ada di Figma. Halaman lain belum ada di Figma, jadi rancangan di bawah adalah usulan tim yang langsung dipakai tanpa menunggu persetujuan ([bagian 12](#12-menunggu-konfirmasi)).
 
 ### Beranda · `index.html` · Nafis
 
@@ -630,10 +630,10 @@ Dosen memeriksa riwayat commit setiap anggota, jadi setiap orang meng-commit pek
    ```
 
 4. Kirim cabang ke GitHub: `git push -u origin daniel/live`.
-5. Buka pull request (PR) ke `main` di GitHub. Tulis apa yang dibuat dan cara mengujinya, lalu lampirkan tangkapan layar HP dan desktop.
-6. Reviewer membaca kode, mencoba halamannya, dan meminta pemilik menjelaskan kodenya (proposal butir I). Perbaikan diminta lewat komentar di PR.
-7. Setelah disetujui, gabungkan dengan **Create a merge commit**. Jangan pakai *Squash and merge*, supaya setiap commit tetap terlihat di riwayat.
-8. Hapus cabangnya, kembali ke `main`, lalu `git pull`.
+5. Periksa sendiri dengan [daftar periksa](#daftar-periksa-sebelum-membuka-pr) di bagian 11.
+6. Buka pull request (PR) ke `main` di GitHub. Tulis apa yang dibuat, cara mengujinya, dan penjelasan singkat kodenya, lalu lampirkan tangkapan layar HP dan desktop.
+7. Langsung gabungkan sendiri dengan **Create a merge commit**, tanpa menunggu review. Pilihan *Squash and merge* dan *Rebase and merge* sudah dimatikan, supaya setiap commit tetap terlihat di riwayat.
+8. Cabang di GitHub terhapus otomatis setelah merge. Di komputermu, jalankan `git switch main` dan `git pull`, lalu hapus cabang lama, misalnya `git branch -d daniel/live`.
 
 ### Pesan commit
 
@@ -716,5 +716,5 @@ Setelah ada kepastian, ubah plan ini dulu lewat PR, lalu ubah semua file yang me
 Proposal butir I: AI boleh dipakai, tetapi yang dinilai adalah pemahaman kita. Setiap kode dari AI wajib dicatat di `AI-LOG.md` dan harus bisa dijelaskan saat ujian lisan.
 
 - Tulis catatanmu di bagian namamu sendiri di AI-LOG.md: bagian yang dikerjakan, perintah ke AI, hasilnya, dan perubahan yang kamu buat.
-- Sebelum kode digabung ke `main`, jelaskan kodenya ke reviewer di PR.
+- Sebelum kode digabung ke `main`, tulis penjelasan singkat kodenya di deskripsi PR. Penjelasan ini sekaligus bahan ujian lisan.
 - Repo ini publik. Jangan menaruh NRP, email pribadi, atau nomor HP anggota di repo, dan jangan menempelkannya ke AI.
