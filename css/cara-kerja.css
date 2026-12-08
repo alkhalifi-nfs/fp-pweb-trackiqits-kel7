@@ -1,0 +1,82 @@
+.tahap-label {
+  color: var(--oranye);
+}
+
+.sampel-daftar li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--warna-garis);
+}
+
+.sampel-daftar li:last-child {
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.sampel-daftar h3 {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.sampel-daftar p {
+  margin-top: 4px;
+  color: var(--warna-redup);
+}
+
+.sampel-daftar img {
+  flex: none;
+  width: 96px;
+  height: auto;
+}
+
+.istilah div {
+  padding: 20px 0;
+  border-top: 1px solid var(--warna-garis);
+}
+
+.istilah div:last-child {
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.istilah dt {
+  font-weight: 700;
+}
+
+.istilah dd {
+  margin-top: 4px;
+  color: var(--warna-redup);
+}
+
+.ajakan-tombol {
+  align-items: stretch;
+}
+
+@media (min-width: 600px) {
+  .sampel-daftar img {
+    width: 180px;
+  }
+
+  .ajakan-tombol {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 1024px) {
+  .istilah div {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    padding: 24px 0;
+  }
+
+  .istilah dt {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .istilah dd {
+    margin-top: 0;
+  }
+}
