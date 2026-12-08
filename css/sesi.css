@@ -1,0 +1,97 @@
+.daftar-sesi {
+  display: grid;
+  gap: 48px;
+  padding-top: 14px;
+}
+
+.struk .deretan-tombol {
+  margin-top: 24px;
+}
+
+.struk-baris dt a {
+  color: var(--aspal-900);
+}
+
+.tombol-bawah {
+  margin-top: 48px;
+}
+
+.tautan-kembali {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.tombol-judul {
+  margin-top: 24px;
+}
+
+.detail-hasil,
+.daftar-rekor {
+  display: grid;
+  gap: 48px;
+  padding-top: 14px;
+}
+
+.arti-ukuran .pengantar {
+  margin: 16px 0 20px;
+}
+
+.arti-ukuran .daftar-kotak {
+  margin-bottom: 24px;
+}
+
+.peta-rekor .judul-teks {
+  margin-bottom: 12px;
+}
+
+.pilih-banding {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pilih-banding label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.pilih-banding select {
+  min-height: 52px;
+  padding: 0 12px;
+  border: 2px solid var(--aspal-600);
+  border-radius: 6px;
+  background: var(--aspal-800);
+  color: var(--putih);
+  font: inherit;
+}
+
+.tabel-banding .lebih-baik {
+  color: var(--oranye);
+  font-weight: 700;
+}
+
+@media (min-width: 600px) {
+  .pilih-banding {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .daftar-sesi {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .detail-hasil,
+  .daftar-rekor {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .tombol-judul {
+    margin-top: 32px;
+  }
+}
