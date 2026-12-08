@@ -1,0 +1,42 @@
+# TrackIQ ITS: redesain website
+
+Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [trackiqits.com](https://trackiqits.com) milik TrackIQ ITS, divisi telemetri tim riset Wiranala ITS.
+
+> **Mulai dari [plan.md](plan.md).** Isinya pembagian tugas, fakta resmi (kontak, harga, angka sesi), desain, aturan kode, spesifikasi setiap halaman, dan alur kerja Git.
+
+- **Website:** https://alkhalifi-nfs.github.io/fp-pweb-trackits-kel7/ (aktif setelah GitHub Pages dinyalakan di Tahap 1)
+- **Desain:** Figma "TrackIQ ITS - Revisi UI v2" (tautannya ada di grup tim)
+- **Catatan penggunaan AI:** [AI-LOG.md](AI-LOG.md)
+
+Website ini hanya memakai HTML, CSS, dan JavaScript biasa: tanpa framework, tanpa proses build, dan tanpa server sendiri.
+
+## Tim
+
+| Anggota | Bagian |
+|---|---|
+| Nafis | Fondasi tampilan (warna, huruf, header, footer, komponen bersama), Beranda, Produk |
+| Daniel | Cara kerja, Sesi, Detail sesi, Rekor dan bandingkan sesi, Live |
+| Pisnur | Kontak, Pesan unit |
+
+Daftar file milik setiap anggota ada di [plan.md bagian 2](plan.md#2-pembagian-tugas).
+
+## Menjalankan di komputer sendiri
+
+Data sesi dibaca dengan `fetch()`, jadi halaman harus dibuka lewat server lokal. Bila file dibuka langsung (alamatnya `file://`), data tidak akan termuat.
+
+1. **VS Code:** pasang ekstensi *Live Server*, klik kanan `index.html`, lalu pilih *Open with Live Server*.
+2. **Python:** buka terminal di folder ini, jalankan `python -m http.server 8000`, lalu buka http://localhost:8000.
+
+## Status
+
+- [x] Tahap 0: repo, plan.md, aset gambar dan data (8 Desember 2026)
+- [ ] Tahap 1: fondasi tampilan, struktur HTML, dan logika JavaScript
+- [ ] Tahap 2: semua halaman
+- [ ] Tahap 3: gabung dan uji silang
+- [ ] Tahap 4: cek website online, AI-LOG.md, latihan presentasi
+
+## Sumber konten
+
+- Teks, jejak lintasan, dan rekaman RaceBox: website TrackIQ ITS (trackiqits.com).
+- Desain, ikon, grafik kecil, dan ilustrasi unit: Figma "TrackIQ ITS - Revisi UI v2" Kelompok 7.
+- Huruf Archivo dan Big Shoulders Display dari Google Fonts. Peta dari Google Maps.
