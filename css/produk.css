@@ -7,6 +7,7 @@
     1. Produk unggulan
     2. Dua kartu produk lain
     3. Tabel banding di Produk
+    4. Cara memesan
    ============================================================= */
 
 
@@ -167,4 +168,42 @@
 
 .catatan-tabel {
   margin-top: 32px;
+}
+
+
+/* 4. Cara memesan --------------------------------------------- */
+
+/* Cara memesan: tiga langkah bernomor */
+.langkah-pesan {
+  display: grid;
+  gap: 32px;
+}
+
+.langkah-pesan li {
+  padding-top: 16px;
+  border-top: 2px solid var(--aspal-900);
+}
+
+.langkah-nomor {
+  display: block;
+  color: var(--oranye-tua);
+  font-family: var(--huruf-judul);
+  font-size: 64px;
+  line-height: 60px;
+  font-weight: 900;
+}
+
+.langkah-pesan h3 {
+  margin: 12px 0 8px;
+}
+
+.langkah-pesan p {
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .langkah-pesan {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
 }
