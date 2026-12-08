@@ -655,3 +655,110 @@ h3 {
 }
 
 
+/* 7. Footer --------------------------------------------------- */
+
+/* Garis atas hanya terlihat bila bagian sebelumnya juga gelap (halaman Live) */
+.kaki {
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--aspal-700);
+}
+
+.kaki-isi {
+  display: grid;
+  gap: 32px;
+}
+
+.kaki .logo {
+  margin-bottom: 12px;
+}
+
+.kaki p,
+.kaki li {
+  color: var(--redup-gelap);
+}
+
+.kaki-profil p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kaki h2 {
+  margin-bottom: 12px;
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.kaki ul {
+  display: grid;
+  gap: 8px;
+}
+
+/* Daftar halaman di HP dibagi dua kolom, diisi kolom demi kolom */
+.kaki-halaman ul {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+}
+
+.kaki a {
+  text-decoration: none;
+}
+
+.kaki a:hover {
+  color: var(--putih);
+  text-decoration: underline;
+}
+
+.kaki-bawah {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--aspal-600);
+}
+
+.kaki .kaki-bawah p {
+  font-size: 13px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .kaki {
+    padding: 80px 0 32px;
+  }
+
+  /* Empat kolom dengan lebar sesuai Figma */
+  .kaki-isi {
+    grid-template-columns: 397fr 208fr 287fr 260fr;
+    gap: 0;
+  }
+
+  .kaki-profil p {
+    max-width: 340px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .kaki ul {
+    gap: 12px;
+  }
+
+  .kaki-halaman ul {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .kaki-bawah {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 56px;
+    padding-top: 56px;
+  }
+}
+
+
