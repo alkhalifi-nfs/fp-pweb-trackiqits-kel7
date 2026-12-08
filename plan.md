@@ -611,11 +611,11 @@ Dosen memeriksa riwayat commit setiap anggota, jadi setiap orang meng-commit pek
 
 1. Ambil versi terbaru: `git switch main`, lalu `git pull`.
 2. Buat cabang dengan format `nama/bagian`, misalnya `git switch -c daniel/live`.
-3. Kerjakan sedikit demi sedikit. Setiap bagian kecil yang sudah jalan, commit:
+3. Kerjakan sedikit demi sedikit. Setiap bagian kecil yang sudah jalan, commit dengan format di [Pesan commit](#pesan-commit):
 
    ```
    git add live.html js/live.js
-   git commit -m "Tambah menara waktu di halaman Live"
+   git commit -m "feat(live): tambah menara waktu"
    ```
 
 4. Kirim cabang ke GitHub: `git push -u origin daniel/live`.
@@ -624,9 +624,40 @@ Dosen memeriksa riwayat commit setiap anggota, jadi setiap orang meng-commit pek
 7. Setelah disetujui, gabungkan dengan **Create a merge commit**. Jangan pakai *Squash and merge*, supaya setiap commit tetap terlihat di riwayat.
 8. Hapus cabangnya, kembali ke `main`, lalu `git pull`.
 
+### Pesan commit
+
+Pesan commit memakai format [Conventional Commits](https://www.conventionalcommits.org/) dengan ringkasan berbahasa Indonesia:
+
+```
+tipe(bagian): ringkasan singkat
+
+Penjelasan alasan perubahan (boleh dilewati kalau sudah jelas).
+```
+
+| Tipe | Dipakai saat | Contoh |
+|---|---|---|
+| `feat` | menambah halaman, bagian, atau fitur | `feat(live): tambah menara waktu` |
+| `fix` | memperbaiki tampilan atau perilaku yang salah | `fix(kontak): perbaiki validasi email` |
+| `style` | merapikan penulisan kode saja, hasil di layar tidak berubah | `style(sesi): rapikan indentasi tabel` |
+| `refactor` | menata ulang kode tanpa mengubah hasilnya | `refactor(data): satukan fungsi format angka` |
+| `docs` | plan.md, README, AI-LOG | `docs(plan): isi target tanggal tiap tahap` |
+| `chore` | pengaturan repo dan gambar | `chore(img): ganti ilustrasi unit logger` |
+
+- `bagian` diisi nama halaman (`beranda`, `produk`, `cara-kerja`, `sesi`, `rekor`, `live`, `kontak`, `pesan`) atau area lain (`dasar`, `formulir`, `data`, `img`, `plan`, `readme`, `ai-log`).
+- Ringkasan diawali kata kerja perintah berhuruf kecil, misalnya tambah, ubah, perbaiki, hapus, atau rapikan, tanpa titik di akhir. Jangan pakai bentuk seperti "menambahkan" atau "sudah ditambah".
+- Baris pertama usahakan paling panjang 50 karakter, maksimal 72.
+- Penjelasan ditulis setelah satu baris kosong dan berisi alasan perubahan, bukan ulangan ringkasan. Cara cepatnya pakai dua `-m`:
+
+  ```
+  git commit -m "fix(live): hentikan interval saat ganti sesi" -m "Interval sesi sebelumnya masih jalan, jadi angkanya dobel."
+  ```
+
+- Perubahan CSS yang mengubah tampilan termasuk `feat` atau `fix`, bukan `style`.
+- Judul PR memakai format yang sama.
+
 ### Aturan commit
 
-- Pesan commit dalam bahasa Indonesia dan diawali kata kerja: Tambah, Ubah, Perbaiki, Hapus, atau Rapikan. Contoh: "Perbaiki validasi email di formulir kontak".
+- Satu commit untuk satu perubahan. Jangan gabung pekerjaan Live dan Rekor dalam satu commit.
 - Commit sering dan kecil. Jangan menumpuk semua pekerjaan dalam satu commit di akhir.
 - Commit hanya kode yang kamu pahami. Kode dari AI boleh dipakai, asal dicatat di AI-LOG.md ([bagian 13](#13-penggunaan-ai)).
 - Jangan pernah `git push --force` ke `main`.
