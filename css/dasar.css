@@ -349,3 +349,93 @@ h3 {
 }
 
 
+/* 5. Tombol --------------------------------------------------- */
+
+/* Tombol L (tinggi 52 px). Warna bawaan: gelap */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 2px solid var(--aspal-900);
+  border-radius: 6px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tombol:hover {
+  background: var(--aspal-700);
+  border-color: var(--aspal-700);
+}
+
+.tombol-oranye {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
+}
+
+.tombol-oranye:hover {
+  background: var(--oranye-terang);
+  border-color: var(--oranye-terang);
+}
+
+/* Tombol bergaris: latar transparan, garis 2 px */
+.tombol-garis {
+  background: transparent;
+  border-color: var(--aspal-900);
+  color: var(--aspal-900);
+}
+
+.tombol-garis:hover {
+  background: var(--sorot-gelap);
+  border-color: var(--aspal-900);
+}
+
+.tombol-garis-terang {
+  background: transparent;
+  border-color: var(--putih);
+  color: var(--putih);
+}
+
+.tombol-garis-terang:hover {
+  background: var(--sorot-terang);
+  border-color: var(--putih);
+}
+
+/* Tombol S (tinggi 44 px), dipakai di header */
+.tombol-kecil {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.tombol-penuh {
+  width: 100%;
+}
+
+/* Deretan tombol: di HP bertumpuk selebar layar, di tablet berjajar */
+.deretan-tombol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .deretan-tombol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+
