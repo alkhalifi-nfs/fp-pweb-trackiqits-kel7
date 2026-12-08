@@ -1,0 +1,522 @@
+/* =============================================================
+   pesan.css: gaya khusus halaman Pesan unit (pesan.html)
+   Mengikuti Figma, frame Pesan unit.
+
+   Pemilik: Pisnur. Gaya isian formulir ada di formulir.css,
+   komponen bersama (tombol, harga, daftar kontak, peta) ada di
+   dasar.css.
+
+   Isi file:
+    1. Judul halaman
+    2. Susunan formulir
+    3. Pilih unit
+    4. Jumlah
+    5. Ringkasan pesan dan kotak bantuan
+    6. Lokasi
+   ============================================================= */
+
+
+/* 1. Judul halaman -------------------------------------------- */
+
+.judul-pesan {
+  position: relative;
+}
+
+.judul-pesan .pengantar {
+  max-width: 500px;
+}
+
+/* Di HP ilustrasi disembunyikan agar judul langsung terlihat */
+.ilustrasi-pesan {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .judul-pesan {
+    padding: 48px 0 64px;
+  }
+
+  .judul-pesan .wadah {
+    display: block;
+  }
+
+  .judul-pesan .pengantar {
+    margin-top: 24px;
+  }
+
+  /* Panel ilustrasi ditempel di sisi kanan, setinggi judul halaman */
+  .ilustrasi-pesan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 34.375%;   /* 440 px dari 1280 px di Figma */
+    padding: 24px;
+    background: var(--aspal-800);
+    --warna-redup: var(--redup-gelap);
+  }
+
+  .ilustrasi-pesan img {
+    width: 100%;
+    max-width: 405px;
+    height: auto;
+  }
+}
+
+
+/* 2. Susunan formulir ----------------------------------------- */
+
+/* HP: isian, ringkasan, tombol kirim, lalu kotak bantuan.
+   Desktop: isian dan tombol kirim di kiri, ringkasan dan bantuan
+   di kanan. */
+.tata-pesan {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .tata-pesan {
+    grid-template-columns: 680fr 424fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "isian ringkasan"
+      "isian bantuan"
+      "kirim .";
+    column-gap: 48px;
+    row-gap: 24px;
+  }
+
+  .isian-pesan {
+    grid-area: isian;
+  }
+
+  .ringkasan-pesan {
+    grid-area: ringkasan;
+  }
+
+  .bantuan-pesan {
+    grid-area: bantuan;
+    align-self: start;
+  }
+
+  .kirim-pesan {
+    grid-area: kirim;
+    margin-top: 24px;
+  }
+}
+
+.isian-pesan {
+  display: grid;
+  gap: 48px;
+}
+
+/* Bagian formulir lebih dekat ke judul halaman */
+.bagian-pesan {
+  padding-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  .bagian-pesan {
+    padding-top: 64px;
+  }
+}
+
+.isian-pesan fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.isian-pesan legend {
+  padding: 0;
+}
+
+/* Judul tiap kelompok isian: "Pilih unit", "Jumlah", "Data pemesan" */
+.judul-isian {
+  margin-bottom: 16px;
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 700;
+}
+
+/* Tombol kirim dan catatan di bawahnya */
+.kirim-pesan .catatan {
+  margin-top: 16px;
+}
+
+
+/* 3. Pilih unit ----------------------------------------------- */
+
+/* Kartu pilihan unit (radio). Kartu yang dipilih menjadi oranye. */
+.pilihan-unit {
+  display: grid;
+  gap: 12px;
+}
+
+.pilihan-unit label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+  border: 2px solid var(--redup-terang);
+  border-radius: 6px;
+  background: var(--marka);
+  cursor: pointer;
+}
+
+/* :has() memeriksa apakah radio di dalam kartu sedang dipilih */
+.pilihan-unit label:has(input:checked) {
+  border: 3px solid var(--aspal-900);
+  background: var(--oranye);
+  --warna-redup: var(--aspal-900);
+}
+
+.pilihan-unit label:has(input:focus-visible) {
+  outline: 3px solid var(--aspal-900);
+  outline-offset: 3px;
+}
+
+/* Lingkaran radio buatan sendiri */
+.pilihan-unit input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--aspal-900);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pilihan-unit input:checked {
+  background: radial-gradient(var(--aspal-900) 0 5px, transparent 6px);
+}
+
+/* Garis fokus dipindah ke kartunya (aturan di atas) */
+.pilihan-unit input:focus-visible {
+  outline: none;
+}
+
+.pilihan-nama {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.pilihan-unit .harga {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .pilihan-unit {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .pilihan-unit label {
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: 208px;
+    padding: 20px;
+  }
+
+  .pilihan-nama {
+    margin-top: 12px;
+  }
+
+  .pilihan-unit .harga {
+    grid-column: 1;
+    margin-top: auto;
+    padding-top: 40px;
+  }
+
+  /* Di desktop "per unit" turun ke baris berikutnya */
+  .pilihan-unit .harga-satuan {
+    flex-basis: 100%;
+  }
+}
+
+
+/* 4. Jumlah --------------------------------------------------- */
+
+.atur-jumlah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* Pengatur jumlah: tombol kurang, angka, tombol tambah */
+.pengatur {
+  display: flex;
+  border: 2px solid var(--redup-terang);
+  border-radius: 6px;
+  background: var(--marka);
+}
+
+.pengatur button {
+  width: 52px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pengatur button:hover {
+  background: var(--beton-100);
+}
+
+/* Tombol di batas jumlah (1 atau 10) dimatikan oleh JavaScript */
+.pengatur button:disabled {
+  color: var(--beton-300);
+  background: none;
+  cursor: not-allowed;
+}
+
+.pengatur input {
+  width: 74px;
+  border: 0;
+  border-right: 2px solid var(--redup-terang);
+  border-left: 2px solid var(--redup-terang);
+  background: none;
+  text-align: center;
+  font-family: var(--huruf-judul);
+  font-size: 32px;
+  font-weight: 800;
+  appearance: textfield;   /* sembunyikan panah bawaan input angka */
+}
+
+.pengatur input::-webkit-inner-spin-button,
+.pengatur input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+
+/* 5. Ringkasan pesan dan kotak bantuan ------------------------ */
+
+/* Ringkasan pesan: kartu gelap berisi unit, jumlah, dan total */
+.ringkasan-pesan {
+  padding: 24px;
+}
+
+.ringkasan-pesan h2,
+.bantuan-pesan h2 {
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 700;
+}
+
+.ringkasan-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ringkasan-baris .harga {
+  justify-content: flex-end;
+}
+
+.ringkasan-unit b {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.ringkasan-baris .harga-rp {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--redup-gelap);
+}
+
+.ringkasan-jumlah {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--aspal-600);
+  color: var(--redup-gelap);
+}
+
+.ringkasan-jumlah b {
+  color: var(--putih);
+  font-weight: 600;
+}
+
+.ringkasan-total {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--aspal-600);
+}
+
+.ringkasan-total .harga {
+  margin: 4px 0 8px;
+  color: var(--oranye);
+}
+
+.ringkasan-total .harga-rp {
+  font-size: 16px;
+}
+
+/* Tiga langkah "Setelah kamu kirim" */
+.setelah-kirim {
+  margin-top: 24px;
+}
+
+.setelah-kirim h3 {
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.setelah-kirim ol {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.setelah-kirim li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  color: var(--redup-gelap);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.setelah-kirim li b {
+  color: var(--oranye);
+  font-family: var(--huruf-judul);
+  font-size: 32px;
+  line-height: 32px;
+  font-weight: 800;
+}
+
+/* Kotak bantuan oranye "Belum yakin pilih yang mana?" */
+.bantuan-pesan {
+  padding: 24px;
+}
+
+.bantuan-pesan p {
+  margin: 12px 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .ringkasan-pesan,
+  .bantuan-pesan {
+    padding: 32px;
+  }
+}
+
+
+/* 6. Lokasi --------------------------------------------------- */
+
+/* Peta jejak lintasan dan daftar kontak (daftar-kontak ada di dasar.css) */
+.lokasi {
+  display: grid;
+  gap: 32px;
+}
+
+.peta-lokasi {
+  position: relative;
+  background: var(--beton-100);
+  color: var(--aspal-600);
+}
+
+.peta-lokasi img {
+  width: 100%;
+  height: auto;
+}
+
+/* Posisi label diambil dari Figma, dalam persen lebar dan tinggi
+   peta img/jejak-lokasi.svg. Gayanya memakai .peta-label dari dasar.css. */
+.peta-lokasi-100 {
+  left: 70.1%;
+  top: 43.2%;
+}
+
+.peta-lokasi-200 {
+  left: 55.8%;
+  top: 46.4%;
+}
+
+.peta-lokasi-400 {
+  left: 27.3%;
+  top: 52.5%;
+}
+
+.penanda-lokasi {
+  position: absolute;
+  left: 87.2%;
+  top: 43.4%;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.keterangan-peta {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--marka);
+  color: var(--aspal-900);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+@media (min-width: 600px) {
+  .penanda-lokasi,
+  .keterangan-peta {
+    font-size: 13px;
+  }
+
+  .keterangan-peta {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Peta di kiri setinggi dua baris, judul dan daftar di kanan */
+  .lokasi {
+    grid-template-columns: 640fr 448fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "peta judul"
+      "peta daftar";
+    column-gap: 64px;
+    row-gap: 40px;
+  }
+
+  .lokasi h2 {
+    grid-area: judul;
+  }
+
+  .peta-lokasi {
+    grid-area: peta;
+    align-self: start;
+  }
+
+  .lokasi .daftar-kontak {
+    grid-area: daftar;
+  }
+}
