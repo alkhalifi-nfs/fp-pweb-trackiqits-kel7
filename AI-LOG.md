@@ -81,7 +81,57 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
 
 ## Daniel
 
-Belum ada catatan.
+### 1. Fungsi bersama data.js (8 Desember 2026)
+
+- **File atau bagian:** `js/data.js`.
+- **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** mengerjakan bagian Daniel di plan.md. Kode tidak boleh berisi komentar (permintaan Daniel, menggantikan aturan komentar di plan.md).
+- **Hasil dari AI:**
+  - Satu file untuk fungsi yang dipakai banyak halaman: memuat `sesi.json`, memformat angka dan tanggal, mencari rekor, menghitung waktu lewat menara dengan interpolasi linear, dan menampilkan pesan galat.
+  - Hasil interpolasi diuji dengan skrip sementara terhadap rekaman sesi #09 dan #10. Selisihnya dari angka resmi paling besar 0,03 detik.
+- **Yang kami ubah atau periksa:** (diisi Daniel setelah membaca dan mencoba kodenya)
+
+### 2. Halaman Cara kerja (8 Desember 2026)
+
+- **File atau bagian:** `cara-kerja.html`, `css/cara-kerja.css`.
+- **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** membuat halaman Cara kerja sesuai rancangan di plan.md.
+- **Hasil dari AI:**
+  - Header, footer, dan kepala halaman dibuat dari `produk.html` lewat skrip sementara supaya sama persis di semua halaman.
+  - Isi: alur empat tahap, contoh grafik sampel, daftar istilah, dan ajakan di akhir.
+  - Tampilan diperiksa di lebar 360 dan 1280 px.
+- **Yang kami ubah atau periksa:** (diisi Daniel setelah membaca dan mencoba kodenya)
+
+### 3. Halaman Sesi dan Detail sesi (8 Desember 2026)
+
+- **File atau bagian:** `sesi.html`, `sesi-detail.html`, `css/sesi.css`, `js/sesi.js`, `js/sesi-detail.js`.
+- **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** membuat daftar sesi dan halaman detail yang membaca `data/sesi.json`.
+- **Hasil dari AI:**
+  - Daftar sesi dan detail diisi lewat JavaScript. Detail memakai parameter `?id=` dan menampilkan pesan bila sesi tidak ditemukan.
+  - Rekor ditandai dari hasil `cariRekor`, bukan ditulis tangan.
+- **Yang kami ubah atau periksa:** (diisi Daniel setelah membaca dan mencoba kodenya)
+
+### 4. Halaman Rekor dan banding sesi (8 Desember 2026)
+
+- **File atau bagian:** `rekor.html`, `js/rekor.js`, `css/sesi.css`.
+- **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** membuat halaman rekor lintasan dan tabel banding dua sesi.
+- **Hasil dari AI:**
+  - Rekor dihitung dari semua sesi. Tabel banding menandai nilai lebih baik dan menulis selisihnya.
+  - Pilihan sesi A bisa diisi dari `?a=` di tautan halaman detail.
+- **Yang kami ubah atau periksa:** (diisi Daniel setelah membaca dan mencoba kodenya)
+
+### 5. Halaman Live (8 Desember 2026)
+
+- **File atau bagian:** `live.html`, `css/live.css`, `js/live.js`.
+- **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** membuat halaman Live yang memutar ulang rekaman RaceBox dengan kecepatan nyata, karena modul 4G belum mengirim data langsung.
+- **Hasil dari AI:**
+  - Rekaman diputar 10 sampel per detik: kecepatan, grafik, jejak di peta, kemajuan, dan menara waktu 60 ft, 100 m, 200 m, 400 m.
+  - Tombol jeda, ulang dari start, dan simulasi sinyal putus. Status berubah antara stabil, tertunda, jeda, dan selesai.
+  - Diperiksa di lebar 360 dan 1280 px dengan Chromium headless.
+- **Yang kami ubah atau periksa:** (diisi Daniel setelah membaca dan mencoba kodenya)
 
 ## Pisnur
 
