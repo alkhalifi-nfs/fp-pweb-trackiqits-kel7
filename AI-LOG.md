@@ -85,7 +85,7 @@ Belum ada catatan.
 
 ## Pisnur
 
-### 1. Halaman Pesan unit dan Kontak (9 Desember 2026)
+### 1. Halaman Pesan unit dan Kontak (8 Desember 2026)
 
 - **File atau bagian:** `pesan.html`, `css/pesan.css`, `js/pesan.js`, `kontak.html`, `css/kontak.css`, `js/kontak.js`, dan `css/formulir.css`.
 - **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
