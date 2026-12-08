@@ -5,6 +5,7 @@
 
    Isi file:
     1. Hero
+    2. Penggaris 0–400 m
    ============================================================= */
 
 
@@ -66,5 +67,96 @@
     width: 100%;
     height: auto;
     margin-top: -88px;
+  }
+}
+
+
+/* 2. Penggaris 0–400 m -------------------------------------- */
+
+/* Penggaris 0–400 m (hiasan). Lebarnya mewakili 400 m,
+   jadi 10 m = 2,5% dan 50 m = 12,5% dari lebar penggaris.
+   Kendaraan di contoh ini ada di 85 m = 21,25%. */
+.penggaris {
+  position: relative;
+  max-width: 1010px;
+  margin-top: 40px;
+}
+
+/* Jalur: putih dari start sampai posisi kendaraan, sisanya gelap */
+.penggaris-jalur {
+  height: 4px;
+  background: linear-gradient(90deg, var(--putih) 21.25%, var(--aspal-900) 21.25%);
+}
+
+/* Bulatan penanda posisi kendaraan */
+.penggaris-jalur::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 21.25%;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--aspal-900);
+  border-radius: 50%;
+  background: var(--putih);
+  transform: translate(-50%, -50%);
+}
+
+/* Tanda skala dibuat dari gradien yang diulang:
+   pendek tiap 10 m, panjang tiap 50 m, ditambah tanda 400 m dan 60 ft */
+.penggaris-tanda {
+  height: 26px;
+  background:
+    linear-gradient(var(--aspal-900) 0 0) 4.57% 0 / 2px 26px no-repeat,
+    linear-gradient(var(--aspal-900) 0 0) 100% 0 / 2px 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--aspal-900) 0 2px, transparent 0 12.5%) 0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--aspal-900) 0 2px, transparent 0 2.5%) 0 0 / 100% 10px no-repeat;
+}
+
+.penggaris-label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Gelembung "85 m" dan label "60 ft" hanya tampil di desktop */
+.penggaris-gelembung,
+.penggaris-60ft {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .penggaris {
+    margin-top: 48px;
+  }
+
+  .penggaris-gelembung {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 18px);
+    left: 21.25%;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--putih);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .penggaris-60ft {
+    display: block;
+    position: absolute;
+    left: 4.57%;
+    transform: translateX(-50%);
+  }
+
+  .penggaris-label {
+    margin-top: 10px;
   }
 }
