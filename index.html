@@ -189,6 +189,60 @@
         </div>
       </div>
     </section>
+
+    <!-- 3. Rekor lintasan: struk hasil terbaik dan jejak GPS -->
+    <section class="bagian latar-beton" aria-labelledby="judul-rekor">
+      <div class="wadah rekor-beranda">
+        <div class="rekor-teks">
+          <h2 id="judul-rekor">Rekor lintasan sejauh ini</h2>
+          <p class="pengantar">Waktu standar drag dicatat otomatis: <br class="khusus-desktop">60 ft, 400 m, dan 0–100 km/j. <br class="khusus-desktop">Tim memilih sesi mana yang tampil untuk publik.</p>
+          <div class="deretan-tombol">
+            <a class="tombol" href="sesi.html">Lihat semua sesi</a>
+            <a class="tombol tombol-garis" href="rekor.html">Bandingkan sesi</a>
+          </div>
+        </div>
+
+        <!-- Struk: angka dari data/sesi.json, Sesi #09 -->
+        <div class="struk">
+          <div class="struk-kepala">
+            <p class="struk-merek">TrackIQ ITS</p>
+            <span class="lencana">Sesi #09</span>
+          </div>
+          <p class="struk-info"><b>31 Oktober 2026</b> <span class="catatan">Sirkuit ITS, Surabaya</span></p>
+          <dl>
+            <div class="struk-baris">
+              <dt>Kecepatan puncak <span class="catatan">Tertinggi yang tercatat</span></dt>
+              <dd class="struk-nilai"><b class="angka-l">111,2</b> <span class="struk-satuan">km/j</span></dd>
+            </div>
+            <div class="struk-baris">
+              <dt>60 ft dari diam <span class="catatan">Jarak 18,3 m, data RaceBox</span></dt>
+              <dd class="struk-nilai"><b class="angka-l">2,56</b> <span class="struk-satuan">s</span></dd>
+            </div>
+            <div class="struk-baris">
+              <dt>400 m dari diam <span class="catatan">Jarak penuh, data RaceBox</span></dt>
+              <dd class="struk-nilai"><b class="angka-l">17,78</b> <span class="struk-satuan">s</span></dd>
+            </div>
+            <div class="struk-baris">
+              <dt>0–100 km/j <span class="catatan">Dihitung oleh TrackIQ</span></dt>
+              <dd class="struk-nilai"><b class="angka-l">8,27</b> <span class="struk-satuan">s</span></dd>
+            </div>
+          </dl>
+          <p class="catatan struk-catatan">Data asli Sesi #09. Rekaman MicroSD tetap jadi acuan hasil resmi.</p>
+        </div>
+
+        <!-- Posisi label diatur kelas peta-label-* di dasar.css -->
+        <figure class="peta-rekor">
+          <div class="peta-gambar">
+            <img src="img/jejak-rekor.svg" alt="Jejak GPS Sirkuit ITS dengan garis oranye dari start sampai 400 m" width="580" height="168">
+            <span class="peta-label peta-label-start">Start</span>
+            <span class="peta-label peta-label-100">100 m</span>
+            <span class="peta-label peta-label-200">200 m</span>
+            <span class="peta-label peta-label-400">400 m</span>
+          </div>
+          <figcaption>Jejak GPS asli Sesi #09, 31 Oktober 2026, direkam 10 kali per detik.</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer class="kaki latar-gelap">

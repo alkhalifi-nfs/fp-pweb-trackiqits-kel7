@@ -7,6 +7,7 @@
     1. Hero
     2. Penggaris 0–400 m
     3. Yang direkam tiap run
+    4. Rekor lintasan
    ============================================================= */
 
 
@@ -240,5 +241,53 @@
     width: 100%;
     max-width: 180px;
     margin-top: 16px;
+  }
+}
+
+
+/* 4. Rekor lintasan ------------------------------------------- */
+
+/* Rekor di beranda: teks, struk, dan peta jejak GPS */
+.rekor-beranda {
+  display: grid;
+  gap: 40px;
+}
+
+.rekor-teks .pengantar {
+  margin: 16px 0 24px;
+}
+
+@media (min-width: 1024px) {
+  /* Struk di kolom kanan, memanjang setinggi dua baris */
+  .rekor-beranda {
+    grid-template-columns: 580fr 440fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "teks struk"
+      "peta struk";
+    column-gap: 132px;
+    row-gap: 48px;
+  }
+
+  .rekor-teks {
+    grid-area: teks;
+  }
+
+  .rekor-beranda .struk {
+    grid-area: struk;
+    margin: 0;
+  }
+
+  .rekor-beranda .peta-rekor {
+    grid-area: peta;
+    align-self: start;
+  }
+
+  .rekor-teks h2 {
+    max-width: 460px;
+  }
+
+  .rekor-teks .pengantar {
+    margin: 32px 0 32px;
   }
 }
