@@ -60,18 +60,18 @@ Dokumen ini acuan bersama tim. Setiap anggota membacanya sebelum mulai menulis k
 
 ## 3. Tahapan kerja
 
-| Tahap | Pekerjaan | Siapa | Perkiraan lama | Target tanggal |
+| Tahap | Pekerjaan | Siapa | Perkiraan lama | Target |
 |---|---|---|---|---|
 | 0. Persiapan | Repo, plan.md, aset gambar dan data | Nafis | selesai | 8 Desember 2026 |
-| 1. Fondasi | `css/dasar.css` bagian dasar (warna, huruf, tata letak, tombol, header, footer, judul halaman), `js/menu.js`, kerangka `index.html`, menyalakan GitHub Pages | Nafis | 2 hari | |
-| 1. Fondasi (bersamaan) | Struktur HTML halaman sendiri dan logika JavaScript. Tampilan belum perlu rapi | Daniel, Pisnur | 2 hari | |
-| 2. Halaman | Nafis menyelesaikan komponen bersama lebih dulu, lalu Beranda dan Produk. Daniel dan Pisnur menata dan melengkapi halamannya | Semua | ±1 minggu | |
-| 3. Gabung dan uji | Uji silang halaman anggota lain ([bagian 11](#11-pengujian-dan-definisi-selesai)), lalu perbaikan | Semua | 2–3 hari | |
-| 4. Selesai | Cek website online, lengkapi AI-LOG.md, latihan menjelaskan kode | Semua | 1–2 hari | |
+| 1. Fondasi | `css/dasar.css` bagian dasar (warna, huruf, tata letak, tombol, header, footer, judul halaman), `js/menu.js`, kerangka `index.html`, menyalakan GitHub Pages | Nafis | selesai | 8 Desember 2026 |
+| 2. Halaman | Komponen bersama, lalu Beranda dan Produk | Nafis | selesai | 8 Desember 2026 |
+| 2. Halaman | Halaman sendiri sampai lengkap: struktur HTML, logika JavaScript, dan tampilan | Daniel, Pisnur | ±2,5 jam | 8 Desember 2026, pukul 22.00 |
+| 3. Gabung dan uji | Uji silang halaman anggota lain ([bagian 11](#11-pengujian-dan-definisi-selesai)), lalu perbaikan | Semua | ±1 jam | 8 Desember 2026, pukul 23.00 |
+| 4. Selesai | Cek website online, lengkapi AI-LOG.md, lalu kumpulkan tugas | Semua | ±30 menit | 8 Desember 2026, pukul 23.30 |
 
-- Target tanggal diisi bersama di rapat pertama. Patokan dari proposal bagian G: demo awal ke mitra di Minggu 14, uji akhir dan serah terima di Minggu 16.
-- Selama Tahap 1 header dan footer belum ada. Tulis dulu `<!-- header -->` dan `<!-- footer -->` sebagai penanda, lalu salin dari `index.html` setelah Tahap 1 selesai.
-- Urutan komponen bersama di Tahap 2: struk, lencana, kartu Live, tabel banding, alur, daftar kontak, harga, peta rekor, ajakan. Sambil menunggu, tata dulu bagian halaman yang tidak memakai komponen itu.
+- Batas pengumpulan 8 Desember 2026 pukul 23.59. Target di atas menyisakan sekitar 30 menit cadangan. Kalau satu tahap selesai lebih cepat, langsung lanjut ke tahap berikutnya.
+- Header dan footer sudah ada di `index.html`, dan semua komponen bersama sudah ada di `css/dasar.css` ([bagian 5](#komponen-bersama)). Salin dan pakai langsung, tidak perlu menunggu.
+- Setelah tugas dikumpulkan, setiap anggota tetap berlatih menjelaskan kodenya sendiri untuk ujian lisan.
 
 ## 4. Fakta resmi
 
