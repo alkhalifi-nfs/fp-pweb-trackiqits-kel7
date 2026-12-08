@@ -9,6 +9,7 @@
     3. Yang direkam tiap run
     4. Rekor lintasan
     5. Dua cara pakai
+    6. Pilihan unit
    ============================================================= */
 
 
@@ -359,4 +360,24 @@
     zoom: 0.6;
     align-self: end;
   }
+}
+
+
+/* 6. Pilihan unit --------------------------------------------- */
+
+/* Tiga kartu unit berjajar di desktop. Gaya kartunya ada di dasar.css */
+.daftar-produk {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .daftar-produk {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tombol tambahan di bawah daftar (misalnya "Lihat semua produk" di HP) */
+.tombol-bawah {
+  margin-top: 24px;
 }
