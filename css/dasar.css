@@ -233,3 +233,119 @@ ol {
 }
 
 
+/* 4. Judul, teks, dan angka ----------------------------------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--huruf-judul);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 64px;    /* Display/XL versi HP */
+  line-height: 60px;
+}
+
+h2 {
+  font-size: 44px;    /* Display/L versi HP */
+  line-height: 40px;
+}
+
+h3 {
+  font-size: 32px;    /* Display/S */
+  line-height: 34px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 88px;
+    line-height: 80px;
+  }
+
+  h2 {
+    font-size: 64px;
+    line-height: 60px;
+  }
+}
+
+/* Judul kecil berhuruf biasa (Title/M), misalnya "Pilih unit" */
+.judul-teks {
+  font-family: var(--huruf-teks);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* Judul sedang 44 px (Display/M), misalnya "Datang atau hubungi langsung" */
+.judul-sedang {
+  font-size: 44px;
+  line-height: 40px;
+}
+
+@media (min-width: 1024px) {
+  .judul-sedang {
+    line-height: 44px;
+  }
+}
+
+/* Paragraf pembuka (Body/L) */
+.pengantar {
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .pengantar {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+
+/* Teks keterangan kecil (Body/S) */
+.catatan {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--warna-redup);
+}
+
+/* Label kecil (Label/S) */
+.label-kecil {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Angka besar ala papan waktu */
+.angka-m {
+  font-family: var(--huruf-judul);
+  font-size: 44px;    /* Numeral/M */
+  line-height: 44px;
+  font-weight: 800;
+}
+
+.angka-s {
+  font-family: var(--huruf-judul);
+  font-size: 32px;    /* Numeral/S */
+  line-height: 32px;
+  font-weight: 800;
+}
+
+.angka-l {
+  font-family: var(--huruf-judul);
+  font-size: 44px;
+  line-height: 44px;
+  font-weight: 900;
+}
+
+@media (min-width: 1024px) {
+  .angka-l {
+    font-size: 64px;  /* Numeral/L */
+    line-height: 60px;
+  }
+}
+
+
