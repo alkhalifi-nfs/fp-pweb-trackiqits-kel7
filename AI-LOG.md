@@ -57,6 +57,17 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
   - Komponen diperiksa bersama halaman Beranda dan Produk (catatan 4 dan 5).
 - **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
 
+### 4. Halaman Beranda (8 Desember 2026)
+
+- **File atau bagian:** `index.html` (enam bagian Beranda) dan `css/beranda.css`.
+- **Alat AI:** Claude Opus 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** melanjutkan bagian Nafis di plan.md, yaitu halaman Beranda.
+- **Hasil dari AI:**
+  - Isi dan susunan Beranda diambil dari purwarupa `fp-pweb-trackiq-its`, yang mengikuti frame Beranda di Figma, lalu ditambahkan bagian demi bagian.
+  - Label peta rekor memakai kelas dari `dasar.css`, bukan atribut `style`.
+  - AI membandingkan Beranda dengan purwarupa di lebar 360, 768, dan 1280 px. Ke-344 elemennya punya ukuran, posisi, dan warna yang sama, dan semua gambar termuat.
+- **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
+
 ## Daniel
 
 Belum ada catatan.
