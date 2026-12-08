@@ -6,6 +6,7 @@
    Isi file:
     1. Produk unggulan
     2. Dua kartu produk lain
+    3. Tabel banding di Produk
    ============================================================= */
 
 
@@ -120,4 +121,50 @@
   .daftar-produk-dua .daftar-kotak li::before {
     top: 9px;
   }
+}
+
+
+/* 3. Tabel banding di Produk ---------------------------------- */
+
+.tabel-harga {
+  display: block;
+  margin-top: 4px;
+  color: var(--redup-gelap);
+  font-size: 14px;
+}
+
+.tabel-harga b {
+  color: var(--putih);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Di HP nama kolom dan baris memakai teks pendek, harga dan tombol disembunyikan */
+.teks-panjang,
+.tabel-harga,
+.baris-aksi {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .teks-pendek {
+    display: none;
+  }
+
+  .teks-panjang,
+  .tabel-harga {
+    display: block;
+  }
+
+  .baris-aksi {
+    display: table-row;
+  }
+
+  .baris-aksi td {
+    border-bottom: 0;
+  }
+}
+
+.catatan-tabel {
+  margin-top: 32px;
 }
