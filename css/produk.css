@@ -1,0 +1,73 @@
+/* =============================================================
+   produk.css: gaya khusus halaman Produk (produk.html)
+   Pemilik: Nafis. Kartu produk, tabel banding, harga, dan ajakan
+   adalah komponen bersama di dasar.css.
+
+   Isi file:
+    1. Produk unggulan
+   ============================================================= */
+
+
+/* 1. Produk unggulan ------------------------------------------ */
+
+/* Produk unggulan: ilustrasi di kiri, keterangan oranye di kanan */
+.produk-unggulan {
+  display: grid;
+}
+
+.produk-unggulan-gambar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  background: var(--aspal-800);
+  --warna-redup: var(--redup-gelap);
+}
+
+.produk-unggulan-gambar img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.produk-unggulan-isi {
+  padding: 24px;
+}
+
+.produk-unggulan-isi .pil {
+  margin-bottom: 16px;
+}
+
+.produk-unggulan h2,
+.daftar-produk-dua h2 {
+  font-size: 40px;    /* Display/L M */
+  line-height: 40px;
+}
+
+.produk-unggulan-isi .pengantar {
+  margin: 16px 0 20px;
+}
+
+.produk-unggulan .harga {
+  margin: 24px 0;
+}
+
+@media (min-width: 1024px) {
+  .produk-unggulan {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .produk-unggulan-gambar {
+    padding: 48px;
+  }
+
+  .produk-unggulan-isi {
+    padding: 48px;
+  }
+
+  .produk-unggulan .harga {
+    margin: 16px 0 24px;
+  }
+}
