@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/beranda.css">
 </head>
 <body class="halaman-beranda">
   <header class="kepala">
@@ -53,13 +54,51 @@
   </header>
 
   <main>
-    <!-- Isi Beranda dibuat di Tahap 2 (plan.md bagian 8):
-         1. Hero
-         2. Dari sensor ke layar HP
-         3. Rekor lintasan sejauh ini
-         4. Satu sistem, dua cara pakai
-         5. Pilih unit untuk kendaraanmu
-         6. Tanya dulu sebelum memesan -->
+    <!-- 1. Hero oranye: judul dan contoh kartu Live -->
+    <section class="hero latar-oranye">
+      <div class="wadah">
+        <div class="hero-isi">
+          <div class="hero-teks">
+            <h1>Lihat tiap detik run, langsung dari Sirkuit ITS</h1>
+            <p class="pengantar">TrackIQ ITS merekam kecepatan, posisi, dan waktu kendaraan di lintasan, lalu menampilkannya di web saat itu juga. Penonton cukup buka lewat HP, tanpa akun.</p>
+            <div class="deretan-tombol">
+              <a class="tombol" href="pesan.html">Pesan unit</a>
+              <a class="tombol tombol-garis" href="live.html">Buka Live</a>
+            </div>
+          </div>
+
+          <!-- Contoh tampilan halaman Live, diambil dari data asli Sesi #09 -->
+          <figure class="kartu-live" aria-label="Contoh tampilan halaman Live">
+            <div class="kartu-live-atas">
+              <span class="label-live"><span class="titik-live"></span>Live</span>
+              <span class="pil pil-redup">Putar ulang Sesi #09</span>
+            </div>
+            <p class="kartu-live-kecepatan"><b>86</b><span>km/j</span></p>
+            <div class="grafik">
+              <img src="img/kurva-kecepatan.svg" alt="Grafik kecepatan yang naik dari 0 sampai 86 km/j" width="376" height="140">
+              <span class="grafik-label">60 ft: 2,56 s</span>
+            </div>
+            <dl class="statistik">
+              <div>
+                <dt>Jarak</dt>
+                <dd><b>85</b> m</dd>
+              </div>
+              <div>
+                <dt>Waktu</dt>
+                <dd><b>6,0</b> s</dd>
+              </div>
+              <div>
+                <dt>60 ft</dt>
+                <dd><b>2,56</b> s</dd>
+              </div>
+            </dl>
+          </figure>
+        </div>
+
+        <!-- Jejak lintasan samar di belakang (hanya hiasan) -->
+        <img class="jejak-hero" src="img/jejak-hero.svg" alt="" width="1153" height="204">
+      </div>
+    </section>
   </main>
 
   <footer class="kaki latar-gelap">

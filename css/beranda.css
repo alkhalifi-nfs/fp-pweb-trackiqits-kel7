@@ -1,0 +1,70 @@
+/* =============================================================
+   beranda.css: gaya khusus Beranda (index.html)
+   Pemilik: Nafis. Kartu Live, alur, struk, peta rekor, kartu
+   produk, dan ajakan adalah komponen bersama di dasar.css.
+
+   Isi file:
+    1. Hero
+   ============================================================= */
+
+
+/* 1. Hero ----------------------------------------------------- */
+
+/* Hero oranye: judul besar, kartu Live, dan penggaris 0–400 m */
+.hero {
+  padding: 24px 0 40px;
+}
+
+.hero h1 {
+  font-size: 52px;    /* Display/Hero versi HP */
+  line-height: 48px;
+}
+
+.hero-teks .pengantar {
+  margin: 20px 0 24px;
+}
+
+.hero .kartu-live {
+  margin-top: 32px;
+}
+
+/* Jejak lintasan samar di belakang hero, hanya di desktop */
+.jejak-hero {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 48px 0 32px;
+  }
+
+  .hero h1 {
+    font-size: 112px;
+    line-height: 100px;
+  }
+
+  .hero-teks .pengantar {
+    max-width: 560px;
+    margin: 40px 0 36px;
+  }
+
+  /* Dua kolom: teks di kiri, kartu Live selebar 424 px di kanan */
+  .hero-isi {
+    display: grid;
+    grid-template-columns: 1fr 424px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .hero .kartu-live {
+    position: relative;   /* agar kartu berada di atas jejak lintasan */
+    margin-top: 0;
+  }
+
+  .jejak-hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: -88px;
+  }
+}
