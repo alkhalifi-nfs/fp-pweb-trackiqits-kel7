@@ -439,3 +439,219 @@ h3 {
 }
 
 
+/* 6. Header dan menu ------------------------------------------ */
+
+/* Header gelap di semua halaman, oranye di beranda */
+.kepala {
+  --latar-kepala: var(--aspal-900);
+  position: relative;
+  z-index: 10;
+  background: var(--latar-kepala);
+  color: var(--putih);
+  --warna-fokus: var(--oranye);
+}
+
+.halaman-beranda .kepala {
+  --latar-kepala: var(--oranye);
+  color: var(--aspal-900);
+  --warna-fokus: var(--aspal-900);
+}
+
+.kepala-isi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+}
+
+/* Logo berupa teks: "TrackIQ" dan kotak kecil "ITS" */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--huruf-judul);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo span {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--putih);
+  color: var(--aspal-900);
+  font-family: var(--huruf-teks);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.halaman-beranda .kepala .logo span {
+  background: var(--aspal-900);
+  color: var(--oranye);
+}
+
+.kepala .logo {
+  margin-right: auto;
+}
+
+.kepala-aksi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tautan-masuk {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tautan-masuk:hover {
+  text-decoration: underline;
+}
+
+/* Tombol "Pesan unit" di header: oranye di header gelap, gelap di header oranye */
+.tombol-kepala {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
+}
+
+.tombol-kepala:hover {
+  background: var(--oranye-terang);
+  border-color: var(--oranye-terang);
+}
+
+.halaman-beranda .tombol-kepala {
+  background: var(--aspal-900);
+  border-color: var(--aspal-900);
+  color: var(--putih);
+}
+
+.halaman-beranda .tombol-kepala:hover {
+  background: var(--aspal-700);
+  border-color: var(--aspal-700);
+}
+
+/* Tombol garis tiga (menu) di HP. Ikonnya berganti sesuai aria-expanded */
+/* Di HTML tombol ini ditulis sebelum menu, agar setelah menu dibuka
+   tombol Tab langsung masuk ke daftar menu. order: 3 memindahkannya
+   ke paling kanan header. */
+.tombol-menu {
+  order: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tombol-menu .ikon-tutup,
+.tombol-menu[aria-expanded="true"] .ikon-buka {
+  display: none;
+}
+
+.tombol-menu[aria-expanded="true"] .ikon-tutup {
+  display: block;
+}
+
+/* Menu di HP: tersembunyi, tampil di bawah header saat kelas "terbuka" ada */
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 8px var(--tepi) 24px;
+  background: var(--latar-kepala);
+  border-top: 1px solid var(--warna-garis);
+}
+
+.halaman-beranda .menu {
+  border-top-color: var(--garis-latar-oranye);
+}
+
+.menu.terbuka {
+  display: block;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Titik di menu Live: hijau di header gelap, gelap di header oranye */
+.titik-live {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hijau-live);
+}
+
+.halaman-beranda .kepala .titik-live {
+  background: var(--aspal-900);
+}
+
+@media (min-width: 1024px) {
+  .kepala-isi {
+    gap: 24px;
+    min-height: 80px;
+  }
+
+  .kepala .logo {
+    margin-right: 0;
+  }
+
+  .kepala-aksi {
+    gap: 24px;
+  }
+
+  .tombol-menu {
+    display: none;
+  }
+
+  /* Menu desktop: satu baris di tengah header */
+  .menu {
+    display: block;
+    position: static;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 36px;
+  }
+
+  .menu a {
+    padding: 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+
