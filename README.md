@@ -29,11 +29,13 @@ Data sesi dibaca dengan `fetch()`, jadi halaman harus dibuka lewat server lokal.
 
 ## Status
 
+Semua tahap ditargetkan selesai 8 Desember 2026 sebelum pukul 23.59. Rinciannya ada di [plan.md bagian 3](plan.md#3-tahapan-kerja).
+
 - [x] Tahap 0: repo, plan.md, aset gambar dan data (8 Desember 2026)
-- [ ] Tahap 1: fondasi tampilan, struktur HTML, dan logika JavaScript
-- [ ] Tahap 2: semua halaman
+- [x] Tahap 1: fondasi tampilan dan GitHub Pages (8 Desember 2026)
+- [ ] Tahap 2: semua halaman (Beranda dan Produk selesai 8 Desember 2026)
 - [ ] Tahap 3: gabung dan uji silang
-- [ ] Tahap 4: cek website online, AI-LOG.md, latihan presentasi
+- [ ] Tahap 4: cek website online, AI-LOG.md, lalu kumpulkan tugas
 
 ## Sumber konten
 
