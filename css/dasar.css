@@ -762,3 +762,46 @@ h3 {
 }
 
 
+/* 8. Judul halaman -------------------------------------------- */
+
+/* Judul halaman (halaman selain beranda) */
+.judul-halaman {
+  padding: 32px 0 40px;
+}
+
+.judul-halaman .wadah {
+  display: grid;
+  gap: 16px;
+}
+
+.judul-halaman.latar-beton .pengantar {
+  color: var(--aspal-900);
+}
+
+.judul-halaman .pengantar + .catatan {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .judul-halaman {
+    padding: 64px 0;
+  }
+
+  /* Judul di kiri, pengantar di kolom kanan selebar 440 px */
+  .judul-halaman .wadah {
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    column-gap: 48px;
+  }
+}
+
+/* Bagian yang menyambung judul halaman: jarak atasnya lebih kecil */
+.bagian-sambung {
+  padding-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  .bagian-sambung {
+    padding-top: 48px;
+  }
+}
