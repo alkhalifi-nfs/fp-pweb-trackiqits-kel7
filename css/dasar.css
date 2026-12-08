@@ -21,6 +21,7 @@
    13. Tabel banding
    14. Alur
    15. Daftar kontak
+   16. Peta rekor
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -1395,5 +1396,62 @@ h3 {
   .daftar-kontak div {
     grid-template-columns: 116px 1fr;
     padding: 18px 0;
+  }
+}
+
+
+/* 16. Peta rekor ---------------------------------------------- */
+
+/* Peta kecil jejak GPS dengan label jarak (posisi label dalam persen) */
+.peta-rekor figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.peta-gambar {
+  position: relative;
+  background: var(--aspal-900);
+  color: var(--redup-gelap);
+}
+
+.peta-gambar img {
+  width: 100%;
+  height: auto;
+}
+
+.peta-label {
+  position: absolute;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* Posisi label diambil dari Figma, dalam persen lebar dan tinggi
+   peta img/jejak-rekor.svg */
+.peta-label-start {
+  left: 83.9%;
+  top: 44.7%;
+}
+
+.peta-label-100 {
+  left: 69.3%;
+  top: 49.6%;
+}
+
+.peta-label-200 {
+  left: 55.3%;
+  top: 56.3%;
+}
+
+.peta-label-400 {
+  left: 27.4%;
+  top: 69.2%;
+}
+
+@media (min-width: 600px) {
+  .peta-label {
+    font-size: 13px;
+    line-height: 18px;
   }
 }
