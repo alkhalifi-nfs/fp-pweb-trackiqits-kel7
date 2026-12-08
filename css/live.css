@@ -1,0 +1,130 @@
+.live-isi,
+.live-kiri,
+.live-kanan {
+  display: grid;
+  gap: 20px;
+}
+
+.grafik-garis,
+.grafik-dasar,
+.grafik-jalur {
+  fill: none;
+}
+
+.grafik-garis {
+  stroke: var(--aspal-600);
+  stroke-opacity: 0.55;
+}
+
+.grafik-dasar {
+  stroke: var(--aspal-600);
+  stroke-width: 1.5;
+}
+
+.grafik-jalur {
+  stroke: var(--oranye);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.status-data {
+  padding: 12px 16px;
+  border-left: 4px solid var(--hijau-live);
+  background: var(--aspal-800);
+  font-weight: 600;
+}
+
+.status-data[data-keadaan="tertunda"] {
+  border-left-color: var(--oranye);
+}
+
+.status-data[data-keadaan="jeda"],
+.status-data[data-keadaan="selesai"] {
+  border-left-color: var(--redup-gelap);
+}
+
+.panel-live {
+  padding: 20px;
+  border-radius: 6px;
+  background: var(--aspal-800);
+}
+
+.panel-live .judul-teks {
+  margin-bottom: 12px;
+}
+
+.peta-live {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--aspal-900);
+}
+
+.peta-jejak {
+  fill: none;
+  stroke: var(--oranye);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.peta-titik {
+  fill: var(--putih);
+  stroke: var(--oranye);
+  stroke-width: 3;
+}
+
+.kemajuan {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: 14px;
+  color: var(--redup-gelap);
+}
+
+.kemajuan b {
+  color: var(--putih);
+}
+
+progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--oranye);
+}
+
+.menara {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menara div {
+  padding-left: 12px;
+  border-left: 1px solid var(--aspal-600);
+}
+
+.menara dt {
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.menara dd {
+  color: var(--redup-gelap);
+  font-size: 12px;
+}
+
+.menara b {
+  font-family: var(--huruf-judul);
+  font-size: 34px;
+  line-height: 36px;
+  font-weight: 800;
+  color: var(--putih);
+}
+
+@media (min-width: 1024px) {
+  .live-isi {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+}
