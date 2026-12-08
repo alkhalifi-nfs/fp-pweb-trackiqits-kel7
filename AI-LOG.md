@@ -68,6 +68,17 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
   - AI membandingkan Beranda dengan purwarupa di lebar 360, 768, dan 1280 px. Ke-344 elemennya punya ukuran, posisi, dan warna yang sama, dan semua gambar termuat.
 - **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
 
+### 5. Halaman Produk (8 Desember 2026)
+
+- **File atau bagian:** `produk.html` dan `css/produk.css`.
+- **Alat AI:** Claude Opus 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** melanjutkan bagian Nafis di plan.md, yaitu halaman Produk.
+- **Hasil dari AI:**
+  - Isi dan susunan Produk diambil dari purwarupa `fp-pweb-trackiq-its`, yang mengikuti frame Produk di Figma, lalu ditambahkan bagian demi bagian.
+  - Gaya tabel yang hanya dipakai Produk (harga di kepala kolom, baris tombol, dan teks pendek di HP) ditaruh di `produk.css`.
+  - AI membandingkan Produk dengan purwarupa di lebar 360, 768, dan 1280 px. Ke-260 elemennya punya ukuran, posisi, dan warna yang sama, dan tabelnya muat di layar 360 px.
+- **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
+
 ## Daniel
 
 Belum ada catatan.
