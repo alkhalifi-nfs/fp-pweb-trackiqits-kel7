@@ -8,6 +8,7 @@
     2. Penggaris 0–400 m
     3. Yang direkam tiap run
     4. Rekor lintasan
+    5. Dua cara pakai
    ============================================================= */
 
 
@@ -289,5 +290,73 @@
 
   .rekor-teks .pengantar {
     margin: 32px 0 32px;
+  }
+}
+
+
+/* 5. Dua cara pakai ------------------------------------------- */
+
+/* Dua cara pakai: kartu penonton (oranye) dan anggota tim (abu tua) */
+.cara-pakai {
+  display: grid;
+  gap: 24px;
+}
+
+.kartu-pakai {
+  padding: 24px;
+}
+
+.kartu-pakai .pengantar {
+  margin: 12px 0 20px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.kartu-pakai .daftar-kotak {
+  margin-bottom: 28px;
+}
+
+.kartu-tim {
+  background: var(--aspal-700);
+  --warna-redup: var(--redup-gelap);
+}
+
+/* Kartu Live kecil di kartu penonton, hanya di desktop */
+.kartu-live-mini {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cara-pakai {
+    grid-template-columns: 672fr 456fr;
+    align-items: start;
+  }
+
+  .kartu-pakai {
+    padding: 40px;
+  }
+
+  .kartu-pakai h3 {
+    font-size: 44px;
+    line-height: 44px;
+  }
+
+  .kartu-pakai .pengantar {
+    margin: 16px 0 24px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .kartu-penonton {
+    display: grid;
+    grid-template-columns: 1fr 254px;
+    gap: 32px;
+  }
+
+  /* Kartu Live yang sama dengan hero, diperkecil menjadi 60% */
+  .kartu-live-mini {
+    display: block;
+    zoom: 0.6;
+    align-self: end;
   }
 }
