@@ -14,6 +14,16 @@
     6. Header dan menu
     7. Footer
     8. Judul halaman
+    9. Label Live, pil, dan lencana
+   10. Daftar kotak dan harga
+   11. Struk
+   12. Kartu Live
+   13. Tabel banding
+   14. Alur
+   15. Daftar kontak
+   16. Peta rekor
+   17. Ajakan
+   18. Kartu produk
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -803,5 +813,764 @@ h3 {
 @media (min-width: 1024px) {
   .bagian-sambung {
     padding-top: 48px;
+  }
+}
+
+
+/* 9. Label Live, pil, dan lencana ----------------------------- */
+
+/* Label "Live" dengan titik hijau */
+.label-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.label-live .titik-live {
+  width: 10px;
+  height: 10px;
+}
+
+/* Pil: label kecil dengan sudut bulat penuh */
+.pil {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.pil-redup {
+  background: var(--aspal-700);
+  color: var(--redup-gelap);
+}
+
+/* Lencana oranye, misalnya "Sesi #09". Di daftar sesi lencana ini
+   juga menjadi judul (h2), jadi huruf judulnya dikembalikan ke huruf teks. */
+.lencana {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--oranye);
+  color: var(--aspal-900);
+  font-family: var(--huruf-teks);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+
+/* 10. Daftar kotak dan harga ---------------------------------- */
+
+/* Daftar dengan kotak kecil berwarna aksen di depan setiap baris */
+.daftar-kotak {
+  display: grid;
+  gap: 10px;
+}
+
+.daftar-kotak li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.daftar-kotak li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--warna-aksen);
+}
+
+/* Harga: "Rp" kecil, angka besar, lalu satuan */
+.harga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+.harga-rp {
+  font-weight: 600;
+}
+
+.harga-satuan {
+  color: var(--warna-redup);
+}
+
+
+/* 11. Struk --------------------------------------------------- */
+
+/* Struk: kartu putih bergerigi atas dan bawah, untuk hasil sesi dan rekor */
+.struk {
+  position: relative;
+  margin: 14px 0;
+  padding: 24px 20px;
+  background: var(--marka);
+  color: var(--aspal-900);
+}
+
+/* Gerigi: gambar segitiga kecil yang diulang ke samping */
+.struk::before,
+.struk::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: url("../img/gerigi.svg") repeat-x left top / 22px 14px;
+}
+
+.struk::before {
+  top: -14px;
+}
+
+/* Gerigi bawah adalah gerigi atas yang dibalik */
+.struk::after {
+  bottom: -14px;
+  transform: scaleY(-1);
+}
+
+.struk-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.struk-merek {
+  font-family: var(--huruf-judul);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 900;
+}
+
+.struk-info {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--beton-300);
+}
+
+.struk-info b {
+  display: block;
+  font-weight: 600;
+}
+
+/* Satu baris struk: nama ukuran di kiri, angka di kanan */
+.struk-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--beton-300);
+}
+
+.struk-baris h3,
+.struk-baris dt {
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.struk-baris .catatan {
+  display: block;
+  font-weight: 400;
+}
+
+.struk-nilai {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.struk-satuan {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--redup-terang);
+}
+
+.struk-baris .catatan a {
+  color: var(--aspal-900);
+}
+
+.struk-catatan {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .struk {
+    padding: 32px;
+  }
+
+  .struk-baris {
+    padding: 20px 0;
+  }
+}
+
+
+/* 12. Kartu Live ---------------------------------------------- */
+
+/* Kartu Live: contoh tampilan halaman Live */
+.kartu-live {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  --warna-fokus: var(--oranye);
+}
+
+.kartu-live-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.kartu-live-kecepatan {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;   /* angka sama lebar agar tidak bergoyang */
+}
+
+.kartu-live-kecepatan b {
+  font-family: var(--huruf-judul);
+  font-size: 154px;   /* Numeral/XXL versi HP */
+  line-height: 136px;
+  font-weight: 900;
+}
+
+.kartu-live-kecepatan span {
+  margin-bottom: 8px;
+  color: var(--redup-gelap);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Grafik kecepatan dengan label 60 ft di atasnya */
+.grafik {
+  position: relative;
+  margin-top: 8px;
+}
+
+.grafik img,
+.grafik svg {
+  width: 100%;
+  height: auto;
+}
+
+.grafik-label {
+  position: absolute;
+  left: 33%;
+  bottom: 10%;
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Tiga angka kecil di bawah grafik, dipisah garis tegak */
+.statistik {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.statistik div {
+  padding-left: 12px;
+  border-left: 1px solid var(--aspal-600);
+}
+
+.statistik div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.statistik dt {
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.statistik dd {
+  color: var(--redup-gelap);
+  font-size: 12px;
+}
+
+.statistik b {
+  font-family: var(--huruf-judul);
+  font-size: 34px;
+  line-height: 36px;
+  font-weight: 800;
+  color: var(--putih);
+}
+
+@media (min-width: 1024px) {
+  .kartu-live {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .kartu-live-kecepatan {
+    margin-top: 14px;
+  }
+
+  .kartu-live-kecepatan b {
+    font-size: 200px;
+    line-height: 176px;
+  }
+
+  .grafik {
+    margin-top: 26px;
+  }
+
+  .statistik {
+    margin-top: 14px;
+  }
+
+  .kartu-live-kecepatan span {
+    font-size: 16px;
+  }
+
+  .grafik-label {
+    font-size: 13px;
+  }
+
+  .statistik div {
+    padding-left: 16px;
+  }
+
+  .statistik dt {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .statistik dd {
+    font-size: 15px;
+  }
+
+  .statistik b {
+    font-size: 44px;
+    line-height: 44px;
+  }
+}
+
+
+/* 13. Tabel banding ------------------------------------------- */
+
+/* Tabel perbandingan (dipakai di halaman Produk dan Rekor) */
+.tabel-gulir {
+  overflow-x: auto;   /* bila tabel lebih lebar dari layar, tabel bisa digeser */
+}
+
+.tabel-banding {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tabel-banding th,
+.tabel-banding td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--aspal-600);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabel-banding thead th {
+  white-space: nowrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--aspal-600);
+  border-bottom: 0;
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+.tabel-banding thead td {
+  border-bottom: 0;
+}
+
+.tabel-banding th[scope="row"] {
+  font-weight: 400;
+}
+
+/* Keterangan kecil di bawah nama baris, misalnya "Sesi #09 unggul 0,39 s" */
+.tabel-banding th .catatan {
+  display: block;
+  margin-top: 2px;
+}
+
+.tabel-banding td img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Kolom unggulan disorot: latar lebih terang dan garis oranye di atas */
+.tabel-banding .kolom-sorot {
+  background: var(--aspal-800);
+}
+
+.tabel-banding thead .kolom-sorot {
+  border-top: 4px solid var(--oranye);
+}
+
+.tabel-banding td.angka-tabel {
+  font-weight: 600;
+}
+
+.tabel-nama {
+  display: block;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  /* Lebar kolom tetap: kolom pertama 1/3, tiga kolom unit sama lebar */
+  .tabel-banding {
+    table-layout: fixed;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .tabel-banding thead td {
+    width: 33.33%;
+  }
+
+  .tabel-banding th,
+  .tabel-banding td {
+    padding: 18px 16px;
+  }
+
+  .tabel-banding thead th {
+    padding-top: 24px;
+  }
+
+  .tabel-nama {
+    font-family: var(--huruf-judul);
+    font-size: 32px;
+    line-height: 34px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+
+/* 14. Alur ---------------------------------------------------- */
+
+/* Alur "Dari sensor ke layar HP": empat langkah bergaris oranye */
+.alur {
+  display: grid;
+}
+
+.alur li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  column-gap: 16px;
+  padding-bottom: 48px;
+}
+
+.alur li:last-child {
+  padding-bottom: 0;
+}
+
+/* Garis oranye yang menyambung kotak ikon ke langkah berikutnya */
+.alur li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 72px;
+  bottom: 0;
+  left: 35px;
+  width: 2px;
+  background: var(--oranye);
+}
+
+.alur-ikon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--aspal-700);
+}
+
+.alur-ikon img {
+  width: 40px;
+  height: 40px;
+}
+
+.alur p {
+  margin-top: 8px;
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .alur {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 72px;
+  }
+
+  .alur li {
+    display: block;
+    padding: 0 32px 0 0;
+  }
+
+  /* Di desktop garisnya mendatar, dari kotak ikon ke kolom berikutnya */
+  .alur li:not(:last-child)::after {
+    top: 47px;
+    bottom: auto;
+    left: 96px;
+    right: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .alur-ikon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 24px;
+  }
+
+  .alur-ikon img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .alur p {
+    max-width: 232px;
+  }
+}
+
+
+/* 15. Daftar kontak ------------------------------------------- */
+
+/* Daftar kontak: nama di kiri, isi di kanan */
+.daftar-kontak div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--beton-300);
+}
+
+.daftar-kontak div:last-child {
+  border-bottom: 0;
+}
+
+.daftar-kontak dt {
+  color: var(--redup-terang);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.daftar-kontak dd {
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.daftar-kontak dd a {
+  text-decoration: none;
+}
+
+.daftar-kontak dd a:hover {
+  text-decoration: underline;
+}
+
+.daftar-kontak dd .catatan {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+@media (min-width: 1024px) {
+  .daftar-kontak div {
+    grid-template-columns: 116px 1fr;
+    padding: 18px 0;
+  }
+}
+
+
+/* 16. Peta rekor ---------------------------------------------- */
+
+/* Peta kecil jejak GPS dengan label jarak (posisi label dalam persen) */
+.peta-rekor figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.peta-gambar {
+  position: relative;
+  background: var(--aspal-900);
+  color: var(--redup-gelap);
+}
+
+.peta-gambar img {
+  width: 100%;
+  height: auto;
+}
+
+.peta-label {
+  position: absolute;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* Posisi label diambil dari Figma, dalam persen lebar dan tinggi
+   peta img/jejak-rekor.svg */
+.peta-label-start {
+  left: 83.9%;
+  top: 44.7%;
+}
+
+.peta-label-100 {
+  left: 69.3%;
+  top: 49.6%;
+}
+
+.peta-label-200 {
+  left: 55.3%;
+  top: 56.3%;
+}
+
+.peta-label-400 {
+  left: 27.4%;
+  top: 69.2%;
+}
+
+@media (min-width: 600px) {
+  .peta-label {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+
+
+/* 17. Ajakan -------------------------------------------------- */
+
+/* Ajakan oranye "Tanya dulu sebelum memesan" */
+.ajakan {
+  display: grid;
+  gap: 32px;
+}
+
+.ajakan h2,
+.ajakan .pengantar {
+  max-width: 480px;
+}
+
+.ajakan .pengantar {
+  margin-top: 16px;
+}
+
+.ajakan-kontak dl {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ajakan-kontak dt {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ajakan-kontak dd a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ajakan-kontak dd a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .ajakan {
+    grid-template-columns: 1fr 360px;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+
+/* 18. Kartu produk -------------------------------------------- */
+
+/* Kartu produk: gambar ilustrasi di atas, isi di bawah */
+.kartu-produk {
+  display: flex;
+  flex-direction: column;
+  background: var(--marka);
+}
+
+.kartu-produk.latar-oranye {
+  background: var(--oranye);
+}
+
+.kartu-produk-gambar {
+  background: var(--aspal-800);
+}
+
+.kartu-produk-gambar img {
+  width: 100%;
+  height: auto;
+}
+
+.kartu-produk-isi {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 24px;
+}
+
+.kartu-produk-isi .pil {
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+
+.kartu-produk-isi > p:not(.harga) {
+  margin-top: 12px;
+  color: var(--warna-redup);
+}
+
+.kartu-produk .harga {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.kartu-produk .daftar-kotak {
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+/* Tombol selalu di dasar kartu, walau isi kartu tidak sama panjang */
+.kartu-produk .tombol {
+  margin-top: auto;
+}
+
+@media (min-width: 1024px) {
+  .kartu-produk-isi {
+    padding: 28px;
+  }
+
+  .kartu-produk .daftar-kotak {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .kartu-produk .daftar-kotak li::before {
+    top: 7px;
   }
 }
