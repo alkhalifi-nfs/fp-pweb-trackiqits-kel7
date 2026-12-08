@@ -160,3 +160,76 @@ ol {
 }
 
 
+/* 3. Tata letak dan warna latar ------------------------------- */
+
+/* Wadah: isi paling lebar 1152 px dan berada di tengah layar */
+.wadah {
+  max-width: calc(1152px + 2 * var(--tepi));
+  margin: 0 auto;
+  padding: 0 var(--tepi);
+}
+
+.bagian {
+  padding: 56px 0;
+}
+
+@media (min-width: 1024px) {
+  .bagian {
+    padding: 96px 0;
+  }
+}
+
+/* Kelas latar mengatur warna latar sekaligus warna teks di atasnya */
+.latar-terang {
+  background: var(--beton-100);
+}
+
+.latar-beton {
+  background: var(--beton-200);
+}
+
+.latar-oranye {
+  background: var(--oranye);
+  color: var(--aspal-900);
+  --warna-redup: var(--aspal-900);
+  --warna-aksen: var(--aspal-900);
+  --warna-garis: var(--garis-latar-oranye);
+  --warna-fokus: var(--aspal-900);
+}
+
+.latar-gelap {
+  background: var(--aspal-900);
+  color: var(--putih);
+  --warna-redup: var(--redup-gelap);
+  --warna-aksen: var(--oranye);
+  --warna-garis: var(--aspal-600);
+  --warna-fokus: var(--oranye);
+}
+
+/* Kepala bagian: judul, lalu pengantar atau tombol di sebelah kanannya */
+.kepala-bagian {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kepala-bagian h2 + .catatan {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .kepala-bagian {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+
+  .kepala-bagian > .pengantar {
+    max-width: 400px;
+  }
+}
+
+
