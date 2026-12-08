@@ -1,0 +1,5 @@
+# Semua file teks disimpan di repo dengan akhir baris LF, dari Windows,
+# Mac, maupun Linux. Tanpa ini, editor di Windows bisa mengubah akhir
+# setiap baris, sehingga satu perubahan kecil terlihat seperti mengubah
+# seluruh file di riwayat commit.
+* text=auto eol=lf

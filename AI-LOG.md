@@ -1,0 +1,43 @@
+# Catatan penggunaan AI (AI-LOG)
+
+Sesuai proposal butir I, setiap kode atau isi yang dibuat dengan bantuan AI dicatat di sini dan harus bisa dijelaskan saat ujian lisan.
+
+## Cara mencatat
+
+Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format ini:
+
+```
+### Nomor. Judul singkat (tanggal)
+
+- **File atau bagian:**
+- **Alat AI:**
+- **Perintah ke AI (ringkas):**
+- **Hasil dari AI:**
+- **Yang kami ubah atau periksa:**
+```
+
+## Nafis
+
+### 1. Menyiapkan repo dan plan.md (8 Desember 2026)
+
+- **File atau bagian:** `plan.md`, `README.md`, `AI-LOG.md`, `.gitignore`, `.gitattributes`, folder `img/` dan `data/`.
+- **Alat AI:** Claude Opus 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** membuat repo baru yang dikerjakan bersama, dengan plan.md supaya website yang dibuat setim sejalan dan tidak ada informasi yang salah. Pembagian halaman ditentukan Nafis: Nafis mengerjakan Beranda dan Produk; Daniel mengerjakan Cara kerja, Sesi, Rekor, dan Live; Pisnur mengerjakan Kontak dan Pesan unit.
+- **Hasil dari AI:**
+  - `plan.md` disusun dari proposal, desain Figma tim, dan konten website trackiqits.com.
+  - Rancangan halaman yang tidak ada di Figma (Cara kerja, Sesi, Detail sesi, Rekor, Live, Kontak) adalah usulan AI.
+  - AI menambahkan ke bagian Nafis: fondasi tampilan (`css/dasar.css`, header, footer, komponen bersama) dan pengaturan repo, karena komponen bersama dipakai di Beranda dan halaman anggota lain.
+  - Aset bersama yang disiapkan dengan bantuan AI:
+    - Ikon, grafik kecil, ilustrasi unit, dan jejak GPS diekspor dari Figma tim.
+    - Peta lintasan dan rekaman RaceBox sesi #09 dan #10 diambil dari website trackiqits.com.
+    - Waktu 0–100 km/j dan kecepatan puncak sesi #10 dihitung AI dari rekaman 10 sampel per detik.
+    - `ikon.png` dan `og-image.png` dibuat dengan bantuan AI.
+- **Yang kami ubah atau periksa:** (diisi setelah tim membaca dan menyetujui plan.md)
+
+## Daniel
+
+Belum ada catatan.
+
+## Pisnur
+
+Belum ada catatan.
