@@ -1,0 +1,209 @@
+/* =============================================================
+   produk.css: gaya khusus halaman Produk (produk.html)
+   Pemilik: Nafis. Kartu produk, tabel banding, harga, dan ajakan
+   adalah komponen bersama di dasar.css.
+
+   Isi file:
+    1. Produk unggulan
+    2. Dua kartu produk lain
+    3. Tabel banding di Produk
+    4. Cara memesan
+   ============================================================= */
+
+
+/* 1. Produk unggulan ------------------------------------------ */
+
+/* Produk unggulan: ilustrasi di kiri, keterangan oranye di kanan */
+.produk-unggulan {
+  display: grid;
+}
+
+.produk-unggulan-gambar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  background: var(--aspal-800);
+  --warna-redup: var(--redup-gelap);
+}
+
+.produk-unggulan-gambar img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.produk-unggulan-isi {
+  padding: 24px;
+}
+
+.produk-unggulan-isi .pil {
+  margin-bottom: 16px;
+}
+
+.produk-unggulan h2,
+.daftar-produk-dua h2 {
+  font-size: 40px;    /* Display/L M */
+  line-height: 40px;
+}
+
+.produk-unggulan-isi .pengantar {
+  margin: 16px 0 20px;
+}
+
+.produk-unggulan .harga {
+  margin: 24px 0;
+}
+
+@media (min-width: 1024px) {
+  .produk-unggulan {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .produk-unggulan-gambar {
+    padding: 48px;
+  }
+
+  .produk-unggulan-isi {
+    padding: 48px;
+  }
+
+  .produk-unggulan .harga {
+    margin: 16px 0 24px;
+  }
+}
+
+
+/* 2. Dua kartu produk lain ------------------------------------ */
+
+/* Dua kartu produk lain */
+.daftar-produk-dua {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.daftar-produk-dua .kartu-produk-isi > p:not(.harga) {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+@media (min-width: 1024px) {
+  .daftar-produk-dua {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .daftar-produk-dua .kartu-produk-gambar {
+    display: grid;
+    place-items: center;
+    height: 240px;
+  }
+
+  .daftar-produk-dua .kartu-produk-gambar img {
+    max-width: 420px;
+  }
+
+  .daftar-produk-dua .kartu-produk-isi {
+    padding: 32px;
+  }
+
+  .daftar-produk-dua .kartu-produk-isi > p:not(.harga) {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .daftar-produk-dua .daftar-kotak {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .daftar-produk-dua .daftar-kotak li::before {
+    top: 9px;
+  }
+}
+
+
+/* 3. Tabel banding di Produk ---------------------------------- */
+
+.tabel-harga {
+  display: block;
+  margin-top: 4px;
+  color: var(--redup-gelap);
+  font-size: 14px;
+}
+
+.tabel-harga b {
+  color: var(--putih);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Di HP nama kolom dan baris memakai teks pendek, harga dan tombol disembunyikan */
+.teks-panjang,
+.tabel-harga,
+.baris-aksi {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .teks-pendek {
+    display: none;
+  }
+
+  .teks-panjang,
+  .tabel-harga {
+    display: block;
+  }
+
+  .baris-aksi {
+    display: table-row;
+  }
+
+  .baris-aksi td {
+    border-bottom: 0;
+  }
+}
+
+.catatan-tabel {
+  margin-top: 32px;
+}
+
+
+/* 4. Cara memesan --------------------------------------------- */
+
+/* Cara memesan: tiga langkah bernomor */
+.langkah-pesan {
+  display: grid;
+  gap: 32px;
+}
+
+.langkah-pesan li {
+  padding-top: 16px;
+  border-top: 2px solid var(--aspal-900);
+}
+
+.langkah-nomor {
+  display: block;
+  color: var(--oranye-tua);
+  font-family: var(--huruf-judul);
+  font-size: 64px;
+  line-height: 60px;
+  font-weight: 900;
+}
+
+.langkah-pesan h3 {
+  margin: 12px 0 8px;
+}
+
+.langkah-pesan p {
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .langkah-pesan {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
