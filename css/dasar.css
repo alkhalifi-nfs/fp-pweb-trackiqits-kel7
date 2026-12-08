@@ -15,6 +15,7 @@
     7. Footer
     8. Judul halaman
     9. Label Live, pil, dan lencana
+   10. Daftar kotak dan harga
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -853,4 +854,44 @@ h3 {
   line-height: 22px;
   font-weight: 500;
   text-transform: none;
+}
+
+
+/* 10. Daftar kotak dan harga ---------------------------------- */
+
+/* Daftar dengan kotak kecil berwarna aksen di depan setiap baris */
+.daftar-kotak {
+  display: grid;
+  gap: 10px;
+}
+
+.daftar-kotak li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.daftar-kotak li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--warna-aksen);
+}
+
+/* Harga: "Rp" kecil, angka besar, lalu satuan */
+.harga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+.harga-rp {
+  font-weight: 600;
+}
+
+.harga-satuan {
+  color: var(--warna-redup);
 }
