@@ -225,8 +225,9 @@ Ditulis Nafis di `css/dasar.css`. Pakai kelas ini, jangan membuat versi sendiri.
 | `daftar-kotak` | Daftar dengan kotak kecil berwarna aksen di depan setiap baris | Beranda, Produk, Detail sesi |
 | `harga` | "Rp" kecil, angka besar, lalu satuan | Beranda, Produk, Pesan unit |
 | `daftar-kontak` | Daftar WhatsApp, email, Instagram, dan alamat | Beranda, Produk, Pesan unit, Kontak |
-| `peta-rekor` | Jejak GPS dengan label Start, 100 m, 200 m, dan 400 m | Beranda, Rekor |
+| `peta-rekor` | Jejak GPS dengan label Start, 100 m, 200 m, dan 400 m. Posisi label lewat kelas `peta-label-start`, `peta-label-100`, `peta-label-200`, dan `peta-label-400` | Beranda, Rekor |
 | `ajakan` | Bagian oranye penutup: judul, pengantar, dan tombol | Beranda, Produk, Cara kerja |
+| `kartu-produk` | Kartu unit: ilustrasi di atas, lalu nama, harga, poin isi, dan tombol di dasar kartu | Beranda, Produk |
 
 - Gaya formulir (`isian`, `pesan-error`, `ringkasan-galat`, `pesan-berhasil`) ditulis Pisnur di `css/formulir.css`.
 - Isian yang salah diberi atribut `aria-invalid="true"` oleh JavaScript. CSS memberi tepi merah lewat selector `[aria-invalid="true"]`.
