@@ -107,6 +107,88 @@
         </div>
       </div>
     </section>
+
+    <!-- 2. Alur data dari sensor sampai layar HP -->
+    <section class="bagian latar-gelap" aria-labelledby="judul-alur">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 id="judul-alur">Dari sensor ke layar HP</h2>
+          <p class="pengantar">Unit di kendaraan membaca data lalu mengirimnya ke web. Penonton tidak perlu memasang apa pun.</p>
+        </div>
+
+        <ol class="alur">
+          <li>
+            <div class="alur-ikon"><img src="img/ikon-sensor.svg" alt="" width="56" height="56"></div>
+            <div>
+              <h3>Sensor</h3>
+              <p>GPS 10 Hz, RPM, dan kamera onboard.</p>
+            </div>
+          </li>
+          <li>
+            <div class="alur-ikon"><img src="img/ikon-microsd.svg" alt="" width="56" height="56"></div>
+            <div>
+              <h3>MicroSD</h3>
+              <p>ESP32-S3 menyimpan tiap sampel. Jadi acuan hasil resmi.</p>
+            </div>
+          </li>
+          <li>
+            <div class="alur-ikon"><img src="img/ikon-4g.svg" alt="" width="56" height="56"></div>
+            <div>
+              <h3>Jaringan 4G</h3>
+              <p>Data terkirim tiap 100 ms. Sinyal putus, data menyusul.</p>
+            </div>
+          </li>
+          <li>
+            <div class="alur-ikon"><img src="img/ikon-web.svg" alt="" width="56" height="56"></div>
+            <div>
+              <h3>Halaman web</h3>
+              <p>Menampilkan angka terbaru tanpa memuat ulang halaman.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="rekam">
+          <h3 class="judul-teks">Yang direkam tiap run</h3>
+          <ul class="rekam-daftar">
+            <li>
+              <div>
+                <h4>Kecepatan</h4>
+                <p>dalam km/j</p>
+              </div>
+              <img src="img/grafik-kecepatan.svg" alt="" width="180" height="48">
+            </li>
+            <li>
+              <div>
+                <h4>Posisi</h4>
+                <p>lintang dan bujur GPS</p>
+              </div>
+              <img src="img/grafik-posisi.svg" alt="" width="180" height="48">
+            </li>
+            <li>
+              <div>
+                <h4>Waktu</h4>
+                <p>waktu GPS dan waktu tempuh</p>
+              </div>
+              <img src="img/grafik-waktu.svg" alt="" width="180" height="48">
+            </li>
+            <li>
+              <div>
+                <h4>RPM</h4>
+                <p>putaran mesin</p>
+              </div>
+              <img src="img/grafik-rpm.svg" alt="" width="180" height="48">
+            </li>
+            <li>
+              <div>
+                <h4>Jarak</h4>
+                <p>dari garis start</p>
+              </div>
+              <img src="img/grafik-jarak.svg" alt="" width="180" height="48">
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="kaki latar-gelap">
