@@ -85,4 +85,15 @@ Belum ada catatan.
 
 ## Pisnur
 
-Belum ada catatan.
+### 1. Halaman Pesan unit dan Kontak (9 Desember 2026)
+
+- **File atau bagian:** `pesan.html`, `css/pesan.css`, `js/pesan.js`, `kontak.html`, `css/kontak.css`, `js/kontak.js`, dan `css/formulir.css`.
+- **Alat AI:** Claude Sonnet 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** mengerjakan bagian Pisnur di plan.md: halaman Pesan unit dan Kontak, dengan formulir yang tidak menyimpan data dan hanya menyusun pesan untuk WhatsApp atau email.
+- **Hasil dari AI:**
+  - Isi, susunan, dan logika diambil dari purwarupa `fp-pweb-trackiq-its`, lalu dipecah ke file sesuai plan.md. Gaya isian dipisah ke `formulir.css`.
+  - Atribut `style` untuk posisi label peta diganti kelas `peta-lokasi-100`, `peta-lokasi-200`, `peta-lokasi-400`.
+  - Ringkasan kesalahan Pesan unit diberi ikon `ikon-kesalahan.svg`. Tombol jumlah dimatikan di batas 1 dan 10.
+  - Keterangan berhasil ditulis dengan `textContent` dan elemen baru, bukan `innerHTML`.
+  - Diuji di Chromium: lebar 320 sampai 1440 px tanpa geser ke samping, validasi isian kosong dan salah, pesan error hilang setelah diperbaiki, dan isi pesan WhatsApp sesuai plan.md.
+- **Yang kami ubah atau periksa:** (diisi Pisnur setelah membaca dan mencoba kodenya)
