@@ -1,0 +1,807 @@
+/* =============================================================
+   dasar.css: gaya dasar yang dipakai semua halaman TrackIQ ITS
+   Mengikuti desain Figma "TrackIQ ITS - Revisi UI v2".
+
+   Pemilik: Nafis. Perubahan di file ini ikut ke semua halaman,
+   jadi bicarakan dulu dengan Nafis (plan.md bagian 7).
+
+   Isi file:
+    1. Warna dan huruf (token dari Figma)
+    2. Dasar halaman
+    3. Tata letak dan warna latar
+    4. Judul, teks, dan angka
+    5. Tombol
+    6. Header dan menu
+    7. Footer
+    8. Judul halaman
+
+   Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
+   lebar ditulis tepat di bawah komponennya, di dalam
+   @media (min-width: 600px) atau @media (min-width: 1024px).
+   ============================================================= */
+
+
+/* 1. Warna dan huruf ------------------------------------------ */
+
+:root {
+  /* Nama warna sama dengan variabel di Figma */
+  --aspal-900: #1d1f23;
+  --aspal-800: #25282d;
+  --aspal-700: #30343a;
+  --aspal-600: #454a52;
+  --oranye: #ff5a1f;
+  --oranye-tua: #b93807;
+  --hijau-live: #3bd27f;
+  --redup-gelap: #a9adb5;   /* teks redup di latar gelap */
+  --redup-terang: #5e636b;  /* teks redup di latar terang */
+  --marka: #fbfbf9;         /* putih kertas: kartu, struk, isian */
+  --beton-300: #c2c5be;
+  --beton-200: #dddfd9;
+  --beton-100: #eeefeb;
+  --putih: #ffffff;
+  --merah-muda: #fce8e5;
+  --merah: #b42318;
+
+  /* Warna bantu untuk efek sorot (hover) dan garis tipis. Tidak ada di Figma */
+  --oranye-terang: #ff7a4a;
+  --sorot-gelap: rgba(29, 31, 35, 0.08);
+  --sorot-terang: rgba(255, 255, 255, 0.1);
+  --garis-latar-oranye: rgba(29, 31, 35, 0.25);
+
+  --huruf-teks: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --huruf-judul: "Big Shoulders Display", "Arial Narrow", sans-serif;
+
+  /* Jarak isi ke tepi layar: 16 px di HP, 32 px di tablet, 64 px di desktop */
+  --tepi: 16px;
+
+  /* Warna yang ikut berubah sesuai latar (lihat bagian 3) */
+  --warna-redup: var(--redup-terang);
+  --warna-aksen: var(--oranye);
+  --warna-garis: var(--beton-300);
+  --warna-fokus: var(--aspal-900);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --tepi: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --tepi: 64px;
+  }
+}
+
+
+/* 2. Dasar halaman -------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--aspal-900);
+  background: var(--beton-100);
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+/* Semua daftar di situs ini diberi gaya sendiri, jadi titiknya dihapus */
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Garis fokus saat berpindah dengan tombol Tab di keyboard */
+:focus-visible {
+  outline: 3px solid var(--warna-fokus);
+  outline-offset: 3px;
+}
+
+/* Atribut hidden selalu menang, walaupun elemennya diberi display lain */
+[hidden] {
+  display: none !important;
+}
+
+/* Teks yang hanya dibacakan pembaca layar */
+.tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Elemen yang hanya tampil di HP atau hanya di desktop */
+@media (max-width: 1023px) {
+  .khusus-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .khusus-hp {
+    display: none !important;
+  }
+}
+
+
+/* 3. Tata letak dan warna latar ------------------------------- */
+
+/* Wadah: isi paling lebar 1152 px dan berada di tengah layar */
+.wadah {
+  max-width: calc(1152px + 2 * var(--tepi));
+  margin: 0 auto;
+  padding: 0 var(--tepi);
+}
+
+.bagian {
+  padding: 56px 0;
+}
+
+@media (min-width: 1024px) {
+  .bagian {
+    padding: 96px 0;
+  }
+}
+
+/* Kelas latar mengatur warna latar sekaligus warna teks di atasnya */
+.latar-terang {
+  background: var(--beton-100);
+}
+
+.latar-beton {
+  background: var(--beton-200);
+}
+
+.latar-oranye {
+  background: var(--oranye);
+  color: var(--aspal-900);
+  --warna-redup: var(--aspal-900);
+  --warna-aksen: var(--aspal-900);
+  --warna-garis: var(--garis-latar-oranye);
+  --warna-fokus: var(--aspal-900);
+}
+
+.latar-gelap {
+  background: var(--aspal-900);
+  color: var(--putih);
+  --warna-redup: var(--redup-gelap);
+  --warna-aksen: var(--oranye);
+  --warna-garis: var(--aspal-600);
+  --warna-fokus: var(--oranye);
+}
+
+/* Kepala bagian: judul, lalu pengantar atau tombol di sebelah kanannya */
+.kepala-bagian {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kepala-bagian h2 + .catatan {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .kepala-bagian {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+
+  .kepala-bagian > .pengantar {
+    max-width: 400px;
+  }
+}
+
+
+/* 4. Judul, teks, dan angka ----------------------------------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--huruf-judul);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 64px;    /* Display/XL versi HP */
+  line-height: 60px;
+}
+
+h2 {
+  font-size: 44px;    /* Display/L versi HP */
+  line-height: 40px;
+}
+
+h3 {
+  font-size: 32px;    /* Display/S */
+  line-height: 34px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 88px;
+    line-height: 80px;
+  }
+
+  h2 {
+    font-size: 64px;
+    line-height: 60px;
+  }
+}
+
+/* Judul kecil berhuruf biasa (Title/M), misalnya "Pilih unit" */
+.judul-teks {
+  font-family: var(--huruf-teks);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* Judul sedang 44 px (Display/M), misalnya "Datang atau hubungi langsung" */
+.judul-sedang {
+  font-size: 44px;
+  line-height: 40px;
+}
+
+@media (min-width: 1024px) {
+  .judul-sedang {
+    line-height: 44px;
+  }
+}
+
+/* Paragraf pembuka (Body/L) */
+.pengantar {
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .pengantar {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+
+/* Teks keterangan kecil (Body/S) */
+.catatan {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--warna-redup);
+}
+
+/* Label kecil (Label/S) */
+.label-kecil {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Angka besar ala papan waktu */
+.angka-m {
+  font-family: var(--huruf-judul);
+  font-size: 44px;    /* Numeral/M */
+  line-height: 44px;
+  font-weight: 800;
+}
+
+.angka-s {
+  font-family: var(--huruf-judul);
+  font-size: 32px;    /* Numeral/S */
+  line-height: 32px;
+  font-weight: 800;
+}
+
+.angka-l {
+  font-family: var(--huruf-judul);
+  font-size: 44px;
+  line-height: 44px;
+  font-weight: 900;
+}
+
+@media (min-width: 1024px) {
+  .angka-l {
+    font-size: 64px;  /* Numeral/L */
+    line-height: 60px;
+  }
+}
+
+
+/* 5. Tombol --------------------------------------------------- */
+
+/* Tombol L (tinggi 52 px). Warna bawaan: gelap */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 2px solid var(--aspal-900);
+  border-radius: 6px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tombol:hover {
+  background: var(--aspal-700);
+  border-color: var(--aspal-700);
+}
+
+.tombol-oranye {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
+}
+
+.tombol-oranye:hover {
+  background: var(--oranye-terang);
+  border-color: var(--oranye-terang);
+}
+
+/* Tombol bergaris: latar transparan, garis 2 px */
+.tombol-garis {
+  background: transparent;
+  border-color: var(--aspal-900);
+  color: var(--aspal-900);
+}
+
+.tombol-garis:hover {
+  background: var(--sorot-gelap);
+  border-color: var(--aspal-900);
+}
+
+.tombol-garis-terang {
+  background: transparent;
+  border-color: var(--putih);
+  color: var(--putih);
+}
+
+.tombol-garis-terang:hover {
+  background: var(--sorot-terang);
+  border-color: var(--putih);
+}
+
+/* Tombol S (tinggi 44 px), dipakai di header */
+.tombol-kecil {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.tombol-penuh {
+  width: 100%;
+}
+
+/* Deretan tombol: di HP bertumpuk selebar layar, di tablet berjajar */
+.deretan-tombol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .deretan-tombol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+
+/* 6. Header dan menu ------------------------------------------ */
+
+/* Header gelap di semua halaman, oranye di beranda */
+.kepala {
+  --latar-kepala: var(--aspal-900);
+  position: relative;
+  z-index: 10;
+  background: var(--latar-kepala);
+  color: var(--putih);
+  --warna-fokus: var(--oranye);
+}
+
+.halaman-beranda .kepala {
+  --latar-kepala: var(--oranye);
+  color: var(--aspal-900);
+  --warna-fokus: var(--aspal-900);
+}
+
+.kepala-isi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+}
+
+/* Logo berupa teks: "TrackIQ" dan kotak kecil "ITS" */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--huruf-judul);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo span {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--putih);
+  color: var(--aspal-900);
+  font-family: var(--huruf-teks);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.halaman-beranda .kepala .logo span {
+  background: var(--aspal-900);
+  color: var(--oranye);
+}
+
+.kepala .logo {
+  margin-right: auto;
+}
+
+.kepala-aksi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tautan-masuk {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tautan-masuk:hover {
+  text-decoration: underline;
+}
+
+/* Tombol "Pesan unit" di header: oranye di header gelap, gelap di header oranye */
+.tombol-kepala {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
+}
+
+.tombol-kepala:hover {
+  background: var(--oranye-terang);
+  border-color: var(--oranye-terang);
+}
+
+.halaman-beranda .tombol-kepala {
+  background: var(--aspal-900);
+  border-color: var(--aspal-900);
+  color: var(--putih);
+}
+
+.halaman-beranda .tombol-kepala:hover {
+  background: var(--aspal-700);
+  border-color: var(--aspal-700);
+}
+
+/* Tombol garis tiga (menu) di HP. Ikonnya berganti sesuai aria-expanded */
+/* Di HTML tombol ini ditulis sebelum menu, agar setelah menu dibuka
+   tombol Tab langsung masuk ke daftar menu. order: 3 memindahkannya
+   ke paling kanan header. */
+.tombol-menu {
+  order: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tombol-menu .ikon-tutup,
+.tombol-menu[aria-expanded="true"] .ikon-buka {
+  display: none;
+}
+
+.tombol-menu[aria-expanded="true"] .ikon-tutup {
+  display: block;
+}
+
+/* Menu di HP: tersembunyi, tampil di bawah header saat kelas "terbuka" ada */
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 8px var(--tepi) 24px;
+  background: var(--latar-kepala);
+  border-top: 1px solid var(--warna-garis);
+}
+
+.halaman-beranda .menu {
+  border-top-color: var(--garis-latar-oranye);
+}
+
+.menu.terbuka {
+  display: block;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Titik di menu Live: hijau di header gelap, gelap di header oranye */
+.titik-live {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hijau-live);
+}
+
+.halaman-beranda .kepala .titik-live {
+  background: var(--aspal-900);
+}
+
+@media (min-width: 1024px) {
+  .kepala-isi {
+    gap: 24px;
+    min-height: 80px;
+  }
+
+  .kepala .logo {
+    margin-right: 0;
+  }
+
+  .kepala-aksi {
+    gap: 24px;
+  }
+
+  .tombol-menu {
+    display: none;
+  }
+
+  /* Menu desktop: satu baris di tengah header */
+  .menu {
+    display: block;
+    position: static;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 36px;
+  }
+
+  .menu a {
+    padding: 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+
+/* 7. Footer --------------------------------------------------- */
+
+/* Garis atas hanya terlihat bila bagian sebelumnya juga gelap (halaman Live) */
+.kaki {
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--aspal-700);
+}
+
+.kaki-isi {
+  display: grid;
+  gap: 32px;
+}
+
+.kaki .logo {
+  margin-bottom: 12px;
+}
+
+.kaki p,
+.kaki li {
+  color: var(--redup-gelap);
+}
+
+.kaki-profil p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kaki h2 {
+  margin-bottom: 12px;
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.kaki ul {
+  display: grid;
+  gap: 8px;
+}
+
+/* Daftar halaman di HP dibagi dua kolom, diisi kolom demi kolom */
+.kaki-halaman ul {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+}
+
+.kaki a {
+  text-decoration: none;
+}
+
+.kaki a:hover {
+  color: var(--putih);
+  text-decoration: underline;
+}
+
+.kaki-bawah {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--aspal-600);
+}
+
+.kaki .kaki-bawah p {
+  font-size: 13px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .kaki {
+    padding: 80px 0 32px;
+  }
+
+  /* Empat kolom dengan lebar sesuai Figma */
+  .kaki-isi {
+    grid-template-columns: 397fr 208fr 287fr 260fr;
+    gap: 0;
+  }
+
+  .kaki-profil p {
+    max-width: 340px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .kaki ul {
+    gap: 12px;
+  }
+
+  .kaki-halaman ul {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .kaki-bawah {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 56px;
+    padding-top: 56px;
+  }
+}
+
+
+/* 8. Judul halaman -------------------------------------------- */
+
+/* Judul halaman (halaman selain beranda) */
+.judul-halaman {
+  padding: 32px 0 40px;
+}
+
+.judul-halaman .wadah {
+  display: grid;
+  gap: 16px;
+}
+
+.judul-halaman.latar-beton .pengantar {
+  color: var(--aspal-900);
+}
+
+.judul-halaman .pengantar + .catatan {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .judul-halaman {
+    padding: 64px 0;
+  }
+
+  /* Judul di kiri, pengantar di kolom kanan selebar 440 px */
+  .judul-halaman .wadah {
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    column-gap: 48px;
+  }
+}
+
+/* Bagian yang menyambung judul halaman: jarak atasnya lebih kecil */
+.bagian-sambung {
+  padding-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  .bagian-sambung {
+    padding-top: 48px;
+  }
+}

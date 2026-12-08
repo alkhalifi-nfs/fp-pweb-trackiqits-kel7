@@ -34,6 +34,17 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
     - `ikon.png` dan `og-image.png` dibuat dengan bantuan AI.
 - **Yang kami ubah atau periksa:** (diisi setelah tim membaca dan menyetujui plan.md)
 
+### 2. Fondasi tampilan: dasar.css, header, footer, dan menu (8 Desember 2026)
+
+- **File atau bagian:** `css/dasar.css` bagian 1–8, `js/menu.js`, kerangka `index.html`, serta catatan warna bantu dan header Beranda di `plan.md`.
+- **Alat AI:** Claude Opus 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** mengerjakan bagian Nafis di plan.md, mulai dari Tahap 1 (fondasi).
+- **Hasil dari AI:**
+  - Kode diambil dari purwarupa di repo `fp-pweb-trackiq-its`, yang sebelumnya dibuat AI dari akun Nafis dan sudah disesuaikan dengan Figma. AI memecahnya ke file sesuai plan.md.
+  - Kode warna langsung untuk efek sorot diganti variabel baru: `--oranye-terang`, `--sorot-gelap`, `--sorot-terang`, dan `--garis-latar-oranye`.
+  - AI membandingkan header dan footer dengan purwarupa di lebar 360, 768, dan 1280 px. Ukuran, posisi, dan warna setiap elemennya sama.
+- **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
+
 ## Daniel
 
 Belum ada catatan.
