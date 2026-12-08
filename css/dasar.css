@@ -22,6 +22,7 @@
    14. Alur
    15. Daftar kontak
    16. Peta rekor
+   17. Ajakan
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -1453,5 +1454,51 @@ h3 {
   .peta-label {
     font-size: 13px;
     line-height: 18px;
+  }
+}
+
+
+/* 17. Ajakan -------------------------------------------------- */
+
+/* Ajakan oranye "Tanya dulu sebelum memesan" */
+.ajakan {
+  display: grid;
+  gap: 32px;
+}
+
+.ajakan h2,
+.ajakan .pengantar {
+  max-width: 480px;
+}
+
+.ajakan .pengantar {
+  margin-top: 16px;
+}
+
+.ajakan-kontak dl {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ajakan-kontak dt {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ajakan-kontak dd a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ajakan-kontak dd a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .ajakan {
+    grid-template-columns: 1fr 360px;
+    gap: 64px;
+    align-items: start;
   }
 }
