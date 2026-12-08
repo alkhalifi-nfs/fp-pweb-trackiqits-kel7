@@ -16,6 +16,7 @@
     8. Judul halaman
     9. Label Live, pil, dan lencana
    10. Daftar kotak dan harga
+   11. Struk
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -894,4 +895,117 @@ h3 {
 
 .harga-satuan {
   color: var(--warna-redup);
+}
+
+
+/* 11. Struk --------------------------------------------------- */
+
+/* Struk: kartu putih bergerigi atas dan bawah, untuk hasil sesi dan rekor */
+.struk {
+  position: relative;
+  margin: 14px 0;
+  padding: 24px 20px;
+  background: var(--marka);
+  color: var(--aspal-900);
+}
+
+/* Gerigi: gambar segitiga kecil yang diulang ke samping */
+.struk::before,
+.struk::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: url("../img/gerigi.svg") repeat-x left top / 22px 14px;
+}
+
+.struk::before {
+  top: -14px;
+}
+
+/* Gerigi bawah adalah gerigi atas yang dibalik */
+.struk::after {
+  bottom: -14px;
+  transform: scaleY(-1);
+}
+
+.struk-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.struk-merek {
+  font-family: var(--huruf-judul);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 900;
+}
+
+.struk-info {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--beton-300);
+}
+
+.struk-info b {
+  display: block;
+  font-weight: 600;
+}
+
+/* Satu baris struk: nama ukuran di kiri, angka di kanan */
+.struk-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--beton-300);
+}
+
+.struk-baris h3,
+.struk-baris dt {
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.struk-baris .catatan {
+  display: block;
+  font-weight: 400;
+}
+
+.struk-nilai {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.struk-satuan {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--redup-terang);
+}
+
+.struk-baris .catatan a {
+  color: var(--aspal-900);
+}
+
+.struk-catatan {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .struk {
+    padding: 32px;
+  }
+
+  .struk-baris {
+    padding: 20px 0;
+  }
 }
