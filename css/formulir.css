@@ -1,0 +1,167 @@
+/* =============================================================
+   formulir.css: gaya isian formulir untuk halaman Kontak dan
+   Pesan unit (plan.md bagian 5 dan 8)
+
+   Pemilik: Pisnur. Dimuat sesudah dasar.css dan sebelum css
+   halaman (kontak.css atau pesan.css).
+
+   Isi file:
+    1. Isian: label, kotak isian, pesan error
+    2. Dua isian berdampingan
+    3. Ringkasan kesalahan (di atas formulir)
+    4. Keterangan berhasil dikirim
+
+   Isian yang salah diberi aria-invalid="true" oleh JavaScript,
+   lalu CSS memberinya tepi merah lewat selector [aria-invalid].
+   ============================================================= */
+
+
+/* 1. Isian: label, kotak isian, pesan error ------------------- */
+
+/* Satu isian: label, kotak isian, lalu pesan error di bawahnya */
+.isian {
+  display: grid;
+  gap: 8px;
+}
+
+/* Beberapa isian yang saling berkaitan, misalnya "Data pemesan" */
+.isian-grup {
+  display: grid;
+  gap: 20px;
+}
+
+.isian label {
+  padding: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+/* Tanda "opsional" di sebelah label */
+.opsional {
+  margin-left: 6px;
+  color: var(--redup-terang);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.isian input,
+.isian select,
+.isian textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--redup-terang);
+  border-radius: 6px;
+  background: var(--marka);
+  color: var(--aspal-900);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.isian textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.isian ::placeholder {
+  color: var(--redup-terang);
+  opacity: 1;
+}
+
+/* Isian yang salah: tepi merah (aria-invalid diatur oleh JavaScript) */
+.isian [aria-invalid="true"] {
+  border: 2px solid var(--merah);
+}
+
+/* Pesan error di bawah isian, diawali ikon kesalahan */
+.pesan-error {
+  display: flex;
+  gap: 8px;
+  color: var(--merah);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.pesan-error::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  background: url("../img/ikon-kesalahan.svg") no-repeat center / contain;
+}
+
+/* Pesan error yang kosong tidak ditampilkan */
+.pesan-error:empty {
+  display: none;
+}
+
+
+/* 2. Dua isian berdampingan ----------------------------------- */
+
+/* Mulai layar tablet, dua isian (misalnya Email dan Tim atau
+   instansi, atau Nama dan Email) berdampingan */
+.isian-dua {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 600px) {
+  .isian-dua {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* 3. Ringkasan kesalahan -------------------------------------- */
+
+/* Kotak merah muda di atas formulir: "Ada 2 isian yang perlu
+   diperbaiki", berisi tautan ke setiap isian yang salah */
+.ringkasan-galat {
+  padding: 20px 20px 20px 24px;
+  border-left: 4px solid var(--merah);
+  background: var(--merah-muda);
+  color: var(--merah);
+  --warna-fokus: var(--merah);
+}
+
+/* Judul kotak memakai huruf teks, bukan huruf judul kapital */
+.ringkasan-galat h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.ringkasan-galat h2 img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.ringkasan-galat ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+
+/* 4. Keterangan berhasil dikirim ------------------------------ */
+
+/* Ditulis JavaScript ke elemen role="status" setelah pesan dibuka */
+.pesan-berhasil {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--aspal-900);
+  background: var(--marka);
+  font-size: 15px;
+  line-height: 24px;
+}
