@@ -45,6 +45,18 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
   - AI membandingkan header dan footer dengan purwarupa di lebar 360, 768, dan 1280 px. Ukuran, posisi, dan warna setiap elemennya sama.
 - **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
 
+### 3. Komponen bersama di dasar.css (8 Desember 2026)
+
+- **File atau bagian:** `css/dasar.css` bagian 9–18 (label Live, pil, lencana, daftar kotak, harga, struk, kartu Live, tabel banding, alur, daftar kontak, peta rekor, ajakan, kartu produk), serta tabel komponen di `plan.md`.
+- **Alat AI:** Claude Opus 5.5 (Anthropic) di aplikasi Claude, mode Claude Code.
+- **Perintah ke AI (ringkas):** melanjutkan bagian Nafis di plan.md, yaitu komponen bersama untuk Tahap 2.
+- **Hasil dari AI:**
+  - Gaya komponen diambil dari purwarupa `fp-pweb-trackiq-its`. Gaya yang hanya dipakai satu halaman dipindah ke CSS halaman itu.
+  - Posisi label peta rekor yang tadinya ditulis di atribut `style` diganti kelas `peta-label-start`, `peta-label-100`, `peta-label-200`, dan `peta-label-400`.
+  - `kartu-produk` ditambahkan ke daftar komponen bersama karena dipakai Beranda dan Produk.
+  - Komponen diperiksa bersama halaman Beranda dan Produk (catatan 4 dan 5).
+- **Yang kami ubah atau periksa:** (diisi Nafis setelah membaca dan mencoba kodenya)
+
 ## Daniel
 
 Belum ada catatan.
