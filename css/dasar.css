@@ -1,0 +1,162 @@
+/* =============================================================
+   dasar.css: gaya dasar yang dipakai semua halaman TrackIQ ITS
+   Mengikuti desain Figma "TrackIQ ITS - Revisi UI v2".
+
+   Pemilik: Nafis. Perubahan di file ini ikut ke semua halaman,
+   jadi bicarakan dulu dengan Nafis (plan.md bagian 7).
+
+   Isi file:
+    1. Warna dan huruf (token dari Figma)
+    2. Dasar halaman
+    3. Tata letak dan warna latar
+    4. Judul, teks, dan angka
+    5. Tombol
+    6. Header dan menu
+    7. Footer
+    8. Judul halaman
+
+   Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
+   lebar ditulis tepat di bawah komponennya, di dalam
+   @media (min-width: 600px) atau @media (min-width: 1024px).
+   ============================================================= */
+
+
+/* 1. Warna dan huruf ------------------------------------------ */
+
+:root {
+  /* Nama warna sama dengan variabel di Figma */
+  --aspal-900: #1d1f23;
+  --aspal-800: #25282d;
+  --aspal-700: #30343a;
+  --aspal-600: #454a52;
+  --oranye: #ff5a1f;
+  --oranye-tua: #b93807;
+  --hijau-live: #3bd27f;
+  --redup-gelap: #a9adb5;   /* teks redup di latar gelap */
+  --redup-terang: #5e636b;  /* teks redup di latar terang */
+  --marka: #fbfbf9;         /* putih kertas: kartu, struk, isian */
+  --beton-300: #c2c5be;
+  --beton-200: #dddfd9;
+  --beton-100: #eeefeb;
+  --putih: #ffffff;
+  --merah-muda: #fce8e5;
+  --merah: #b42318;
+
+  /* Warna bantu untuk efek sorot (hover) dan garis tipis. Tidak ada di Figma */
+  --oranye-terang: #ff7a4a;
+  --sorot-gelap: rgba(29, 31, 35, 0.08);
+  --sorot-terang: rgba(255, 255, 255, 0.1);
+  --garis-latar-oranye: rgba(29, 31, 35, 0.25);
+
+  --huruf-teks: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --huruf-judul: "Big Shoulders Display", "Arial Narrow", sans-serif;
+
+  /* Jarak isi ke tepi layar: 16 px di HP, 32 px di tablet, 64 px di desktop */
+  --tepi: 16px;
+
+  /* Warna yang ikut berubah sesuai latar (lihat bagian 3) */
+  --warna-redup: var(--redup-terang);
+  --warna-aksen: var(--oranye);
+  --warna-garis: var(--beton-300);
+  --warna-fokus: var(--aspal-900);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --tepi: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --tepi: 64px;
+  }
+}
+
+
+/* 2. Dasar halaman -------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--aspal-900);
+  background: var(--beton-100);
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+/* Semua daftar di situs ini diberi gaya sendiri, jadi titiknya dihapus */
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Garis fokus saat berpindah dengan tombol Tab di keyboard */
+:focus-visible {
+  outline: 3px solid var(--warna-fokus);
+  outline-offset: 3px;
+}
+
+/* Atribut hidden selalu menang, walaupun elemennya diberi display lain */
+[hidden] {
+  display: none !important;
+}
+
+/* Teks yang hanya dibacakan pembaca layar */
+.tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Elemen yang hanya tampil di HP atau hanya di desktop */
+@media (max-width: 1023px) {
+  .khusus-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .khusus-hp {
+    display: none !important;
+  }
+}
+
+
