@@ -19,6 +19,7 @@
    11. Struk
    12. Kartu Live
    13. Tabel banding
+   14. Alur
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
    lebar ditulis tepat di bawah komponennya, di dalam
@@ -1259,5 +1260,91 @@ h3 {
     line-height: 34px;
     font-weight: 700;
     text-transform: uppercase;
+  }
+}
+
+
+/* 14. Alur ---------------------------------------------------- */
+
+/* Alur "Dari sensor ke layar HP": empat langkah bergaris oranye */
+.alur {
+  display: grid;
+}
+
+.alur li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  column-gap: 16px;
+  padding-bottom: 48px;
+}
+
+.alur li:last-child {
+  padding-bottom: 0;
+}
+
+/* Garis oranye yang menyambung kotak ikon ke langkah berikutnya */
+.alur li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 72px;
+  bottom: 0;
+  left: 35px;
+  width: 2px;
+  background: var(--oranye);
+}
+
+.alur-ikon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--aspal-700);
+}
+
+.alur-ikon img {
+  width: 40px;
+  height: 40px;
+}
+
+.alur p {
+  margin-top: 8px;
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .alur {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 72px;
+  }
+
+  .alur li {
+    display: block;
+    padding: 0 32px 0 0;
+  }
+
+  /* Di desktop garisnya mendatar, dari kotak ikon ke kolom berikutnya */
+  .alur li:not(:last-child)::after {
+    top: 47px;
+    bottom: auto;
+    left: 96px;
+    right: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .alur-ikon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 24px;
+  }
+
+  .alur-ikon img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .alur p {
+    max-width: 232px;
   }
 }
