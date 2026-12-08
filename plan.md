@@ -165,6 +165,15 @@ Ditulis sebagai variabel di `:root` dalam `css/dasar.css`, dengan nama yang sama
 | `--merah` | `#b42318` | pesan error, tepi isian yang salah |
 | `--merah-muda` | `#fce8e5` | latar kotak ringkasan error |
 
+Selain itu ada empat warna bantu yang tidak ada di Figma, untuk efek sorot (hover) dan garis tipis:
+
+| Variabel | Kode | Dipakai untuk |
+|---|---|---|
+| `--oranye-terang` | `#ff7a4a` | tombol oranye saat disorot |
+| `--sorot-gelap` | `rgba(29, 31, 35, 0.08)` | tombol bergaris saat disorot |
+| `--sorot-terang` | `rgba(255, 255, 255, 0.1)` | tombol bergaris terang saat disorot |
+| `--garis-latar-oranye` | `rgba(29, 31, 35, 0.25)` | garis di latar oranye |
+
 ### Huruf
 
 - **Teks:** Archivo (tebal 400, 500, 600, 700), ukuran dasar 16 px dengan tinggi baris 26 px.
@@ -342,6 +351,7 @@ Templat `<head>`. Salin, lalu ganti bagian yang ditandai `…`:
 
 - `og:description` sama dengan meta description. `og:url` Beranda adalah `https://alkhalifi-nfs.github.io/fp-pweb-trackiqits-kel7/`.
 - **Header dan footer sama persis di semua halaman.** Salin dari `index.html`. Yang berbeda hanya `aria-current="page"` pada menu halaman yang sedang dibuka.
+- **Beranda punya header oranye.** Caranya lewat `<body class="halaman-beranda">`, dengan `theme-color` `#ff5a1f`. Halaman lain memakai `<body>` tanpa kelas dan `theme-color` `#1d1f23` dari templat, jadi jangan ikut menyalin kelas itu.
 - **Header:** logo teks "TrackIQ ITS" ke `index.html`, menu (Produk, Cara kerja, Sesi, Rekor, Live dengan titik hijau, Kontak), tautan Masuk tim, dan tombol Pesan unit. Di HP, menu dibuka dengan tombol menu (`js/menu.js`), dan Masuk tim ada di dalam menu.
 - **Footer:** logo dan keterangan TrackIQ ITS; daftar Halaman (Beranda, Produk, Cara kerja, Sesi, Rekor, Live, Pesan unit, Masuk tim); Kontak (WhatsApp, email, Instagram); Lokasi (alamat); lalu baris bawah footer dari [bagian 4](#4-fakta-resmi).
 - Satu `<h1>` per halaman. Urutan judul tidak melompat (`h1`, lalu `h2`, lalu `h3`).
