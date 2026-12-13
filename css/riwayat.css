@@ -1,0 +1,97 @@
+/* ================================================================
+   riwayat.css: bagian Riwayat pesanan di halaman Pesan unit
+   Kartunya disusun js/riwayat.js. Warna, tombol, dan harga memakai
+   yang sudah ada di dasar.css.
+   ================================================================ */
+
+/* Menyambung bagian formulir di atasnya, jadi jarak atas dihapus */
+.riwayat-pesanan {
+  padding-top: 0;
+}
+
+/* Judul dan tombol Hapus semua: bertumpuk di HP, sejajar bila muat */
+.kepala-riwayat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kepala-riwayat .catatan {
+  margin-top: 8px;
+}
+
+/* Judul bisa menerima fokus dari script, tanpa garis fokus */
+#judul-riwayat:focus {
+  outline: none;
+}
+
+.riwayat-kosong {
+  padding: 24px;
+  border: 2px dashed var(--beton-300);
+  border-radius: 6px;
+  color: var(--redup-terang);
+  text-align: center;
+}
+
+/* Kartu: 1 kolom di HP, 2 di tablet, 3 di desktop */
+.daftar-riwayat {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .daftar-riwayat {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .daftar-riwayat {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kartu-riwayat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--beton-300);
+  border-radius: 6px;
+  background: var(--marka);
+}
+
+.kartu-riwayat-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--redup-terang);
+}
+
+.kartu-riwayat .saluran {
+  font-weight: 600;
+  color: var(--aspal-900);
+}
+
+.kartu-riwayat-unit b {
+  font-size: 18px;
+}
+
+/* Nama atau instansi yang panjang dipatahkan, tidak melebarkan kartu */
+.kartu-riwayat-unit,
+.kartu-riwayat .catatan {
+  overflow-wrap: anywhere;
+}
+
+/* Tombol Hapus selalu di bawah kartu */
+.kartu-riwayat .hapus-riwayat {
+  align-self: flex-start;
+  margin-top: auto;
+}
