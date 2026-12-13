@@ -2,6 +2,8 @@
 
 Sesuai proposal butir I, setiap kode atau isi yang dibuat dengan bantuan AI dicatat di sini dan harus bisa dijelaskan saat ujian lisan.
 
+Beberapa catatan menyebut `plan.md`, yaitu rencana kerja tim yang dipakai selama pengerjaan. File itu dihapus pada 13 Desember 2026 karena pembagian kerja, halaman, dan struktur repo sudah ada di README. Versi terakhirnya masih bisa dilihat di riwayat Git.
+
 ## Cara mencatat
 
 Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format ini:

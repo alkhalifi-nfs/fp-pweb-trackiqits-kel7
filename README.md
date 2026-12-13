@@ -2,8 +2,6 @@
 
 Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [trackiqits.com](https://trackiqits.com) milik TrackIQ ITS, divisi telemetri tim riset Wiranala ITS.
 
-> **Mulai dari [plan.md](plan.md).** Isinya pembagian tugas, fakta resmi (kontak, harga, angka sesi), desain, aturan kode, spesifikasi setiap halaman, dan alur kerja Git.
-
 - **Website:** https://alkhalifi-nfs.github.io/fp-pweb-trackiqits-kel7/
 - **Mata kuliah:** ER234302 Pemrograman Web (M), Semester Gasal 2026/2027, Kelompok 7
 - **Dosen pengampu:** Bintang Nuralamsyah, S.Kom., M.Kom.
@@ -15,21 +13,21 @@ Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [tra
 
 | Nama | GitHub | Bagian | File milik |
 |---|---|---|---|
-| Muhammad Nafis Al Khalifi | [alkhalifi-nfs](https://github.com/alkhalifi-nfs) | Fondasi tampilan (warna, huruf, header, footer, tombol, komponen bersama), Beranda, Produk, pengaturan repo | `css/dasar.css`, `js/menu.js`, `index.html`, `css/beranda.css`, `produk.html`, `css/produk.css`, `README.md` |
+| Muhammad Nafis Al Khalifi | [alkhalifi-nfs](https://github.com/alkhalifi-nfs) | Fondasi tampilan (warna, huruf, header, footer, tombol, komponen bersama), Beranda, Produk, riwayat pesanan di Pesan unit, pengaturan repo | `css/dasar.css`, `js/menu.js`, `index.html`, `css/beranda.css`, `produk.html`, `css/produk.css`, `css/riwayat.css`, `js/riwayat.js`, `README.md` |
 | Daniel Dhaniswara | [Danieldd28](https://github.com/Danieldd28) | Cara kerja, Sesi, Detail sesi, Rekor dan bandingkan sesi, Live | `cara-kerja.html`, `css/cara-kerja.css`, `sesi.html`, `sesi-detail.html`, `rekor.html`, `css/sesi.css`, `live.html`, `css/live.css`, `js/data.js`, `js/sesi.js`, `js/sesi-detail.js`, `js/rekor.js`, `js/live.js`, folder `data/` |
 | Hafidz Nur Ikhsan Isnaeni (Pisnur) | [CPisnur](https://github.com/CPisnur) | Kontak, Pesan unit, dan gaya formulir | `kontak.html`, `css/kontak.css`, `js/kontak.js`, `pesan.html`, `css/pesan.css`, `js/pesan.js`, `css/formulir.css` |
 
-Setiap anggota menulis, menguji, dan menjelaskan file miliknya sendiri. Aturan lengkapnya ada di [plan.md bagian 2](plan.md#2-pembagian-tugas).
+Setiap anggota menulis, menguji, dan menjelaskan file miliknya sendiri.
 
 ## Halaman situs
 
-Situs punya sembilan halaman. Semuanya memakai header, footer, dan gaya dasar yang sama dari `css/dasar.css` dan `js/menu.js`. Rincian setiap halaman ada di [plan.md bagian 8](plan.md#8-spesifikasi-halaman).
+Situs punya sembilan halaman. Semuanya memakai header, footer, dan gaya dasar yang sama dari `css/dasar.css` dan `js/menu.js`.
 
 | Halaman | File | Isi | Pembuat |
 |---|---|---|---|
 | Beranda | `index.html` | Pengenalan TrackIQ ITS, alur data dari sensor ke layar HP, rekor lintasan sejauh ini, dua cara pakai, dan pilihan unit | Nafis |
 | Produk | `produk.html` | Daftar unit, tabel perbandingan unit, dan cara memesan | Nafis |
-| Pesan unit | `pesan.html` | Formulir pemesanan unit, atau datang dan menghubungi langsung | Hafidz |
+| Pesan unit | `pesan.html` | Formulir pemesanan unit, riwayat pesanan yang tersimpan di browser, atau datang dan menghubungi langsung | Hafidz |
 | Kontak | `kontak.html` | Kontak langsung, lokasi di peta, dan formulir kirim pesan | Hafidz |
 | Cara kerja | `cara-kerja.html` | Empat tahap data dalam sepersepuluh detik, isi setiap sampel data, ukuran di lintasan drag, dan yang terjadi saat sinyal 4G putus | Daniel |
 | Sesi | `sesi.html` | Daftar sesi rekaman, yang terbaru di atas | Daniel |
@@ -56,6 +54,7 @@ fp-pweb-trackiqits-kel7/
 │   ├── dasar.css         warna, huruf, header, footer, komponen  Nafis
 │   ├── beranda.css       gaya Beranda                            Nafis
 │   ├── produk.css        gaya Produk                             Nafis
+│   ├── riwayat.css       gaya Riwayat pesanan di Pesan unit      Nafis
 │   ├── cara-kerja.css    gaya Cara kerja                         Daniel
 │   ├── sesi.css          gaya Sesi, Detail sesi, dan Rekor       Daniel
 │   ├── live.css          gaya Live                               Daniel
@@ -64,6 +63,7 @@ fp-pweb-trackiqits-kel7/
 │   └── pesan.css         gaya Pesan unit                         Hafidz
 ├── js/
 │   ├── menu.js           tombol menu di HP, semua halaman        Nafis
+│   ├── riwayat.js        simpan dan tampilkan riwayat pesanan    Nafis
 │   ├── data.js           fungsi bersama untuk data sesi          Daniel
 │   ├── sesi.js           isi daftar sesi                         Daniel
 │   ├── sesi-detail.js    isi detail satu sesi                    Daniel
@@ -76,21 +76,19 @@ fp-pweb-trackiqits-kel7/
 │   ├── rekaman-09.json   rekaman RaceBox Sesi #09                Daniel
 │   └── rekaman-10.json   rekaman RaceBox Sesi #10                Daniel
 ├── img/                  gambar, ikon, ilustrasi, dan grafik     semua anggota
-├── plan.md               rencana dan aturan tim, ubah lewat PR   semua anggota
 ├── README.md             halaman ini                             Nafis
 ├── AI-LOG.md             catatan penggunaan AI                   tiap anggota
 ├── .gitattributes        akhir baris LF untuk semua file         Nafis
 └── .gitignore            file yang tidak ikut ke Git             Nafis
 ```
 
-Rincian CSS dan script yang dimuat tiap halaman, serta daftar aset di `img/`, ada di [plan.md bagian 6](plan.md#6-folder-dan-file).
-
 ## Teknologi
 
 - HTML, CSS, dan JavaScript biasa: tanpa framework, tanpa proses build, dan tanpa server sendiri.
 - Tampilan dibuat untuk layar HP lebih dulu (lebar 360 px), lalu menyesuaikan diri di layar mulai 600 px dan 1024 px.
 - Data sesi dibaca dari file JSON di folder `data/` dengan `fetch()`.
-- Formulir Kontak dan Pesan unit diperiksa langsung di browser. Bila isiannya benar, pesannya dibuka di WhatsApp atau aplikasi email. Website tidak menyimpan data apa pun.
+- Formulir Kontak dan Pesan unit diperiksa langsung di browser. Bila isiannya benar, pesannya dibuka di WhatsApp atau aplikasi email.
+- Website tidak memakai database. Pesanan yang dikirim dari Pesan unit disimpan di `localStorage` browser dan tampil di bagian Riwayat pesanan, yang bisa dihapus satu per satu atau sekaligus. Data itu hanya ada di browser tersebut dan tidak dikirim ke server mana pun.
 - Situs dipasang di GitHub Pages dari cabang `main`. Menu Masuk tim membuka halaman login asli di trackiqits.com, jadi area tim tidak dibuat ulang.
 
 ## Menjalankan di komputer sendiri
