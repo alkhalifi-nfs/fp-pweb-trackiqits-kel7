@@ -39,6 +39,52 @@ Situs punya sembilan halaman. Semuanya memakai header, footer, dan gaya dasar ya
 | Rekor | `rekor.html` | Rekor lintasan untuk enam ukuran, dan perbandingan dua sesi | Daniel |
 | Live | `live.html` | Memutar ulang rekaman sesi seperti data langsung, lengkap dengan simulasi sinyal 4G putus. Sesinya dipilih lewat alamat, misalnya `live.html?sesi=09` | Daniel |
 
+## Struktur repo
+
+```
+fp-pweb-trackiqits-kel7/
+├── index.html            Beranda                                 Nafis
+├── produk.html           Produk                                  Nafis
+├── cara-kerja.html       Cara kerja                              Daniel
+├── sesi.html             Daftar sesi                             Daniel
+├── sesi-detail.html      Detail satu sesi                        Daniel
+├── rekor.html            Rekor dan bandingkan sesi               Daniel
+├── live.html             Live                                    Daniel
+├── kontak.html           Kontak                                  Hafidz
+├── pesan.html            Pesan unit                              Hafidz
+├── css/
+│   ├── dasar.css         warna, huruf, header, footer, komponen  Nafis
+│   ├── beranda.css       gaya Beranda                            Nafis
+│   ├── produk.css        gaya Produk                             Nafis
+│   ├── cara-kerja.css    gaya Cara kerja                         Daniel
+│   ├── sesi.css          gaya Sesi, Detail sesi, dan Rekor       Daniel
+│   ├── live.css          gaya Live                               Daniel
+│   ├── formulir.css      isian formulir Kontak dan Pesan unit    Hafidz
+│   ├── kontak.css        gaya Kontak                             Hafidz
+│   └── pesan.css         gaya Pesan unit                         Hafidz
+├── js/
+│   ├── menu.js           tombol menu di HP, semua halaman        Nafis
+│   ├── data.js           fungsi bersama untuk data sesi          Daniel
+│   ├── sesi.js           isi daftar sesi                         Daniel
+│   ├── sesi-detail.js    isi detail satu sesi                    Daniel
+│   ├── rekor.js          rekor dan bandingkan dua sesi           Daniel
+│   ├── live.js           memutar ulang rekaman di Live           Daniel
+│   ├── kontak.js         periksa dan kirim formulir Kontak       Hafidz
+│   └── pesan.js          formulir Pesan unit dan total harga     Hafidz
+├── data/
+│   ├── sesi.json         daftar sesi dan hasil resminya          Daniel
+│   ├── rekaman-09.json   rekaman RaceBox Sesi #09                Daniel
+│   └── rekaman-10.json   rekaman RaceBox Sesi #10                Daniel
+├── img/                  gambar, ikon, ilustrasi, dan grafik     semua anggota
+├── plan.md               rencana dan aturan tim, ubah lewat PR   semua anggota
+├── README.md             halaman ini                             Nafis
+├── AI-LOG.md             catatan penggunaan AI                   tiap anggota
+├── .gitattributes        akhir baris LF untuk semua file         Nafis
+└── .gitignore            file yang tidak ikut ke Git             Nafis
+```
+
+Rincian CSS dan script yang dimuat tiap halaman, serta daftar aset di `img/`, ada di [plan.md bagian 6](plan.md#6-folder-dan-file).
+
 ## Menjalankan di komputer sendiri
 
 Data sesi dibaca dengan `fetch()`, jadi halaman harus dibuka lewat server lokal. Bila file dibuka langsung (alamatnya `file://`), data tidak akan termuat.
