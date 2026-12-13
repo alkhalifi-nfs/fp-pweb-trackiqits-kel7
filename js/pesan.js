@@ -6,7 +6,9 @@
 // 3. Saat dikirim, isian wajib diperiksa. Bila ada yang salah, muncul
 //    ringkasan kesalahan di atas formulir dan pesan error di bawah isian.
 // 4. Bila semua benar, isian dirangkai menjadi pesan lalu dibuka di
-//    WhatsApp atau aplikasi email. Website tidak menyimpan data apa pun.
+//    WhatsApp atau aplikasi email.
+// 5. Pesanan yang dikirim juga disimpan di riwayat pesanan di browser
+//    ini, lewat fungsi di js/riwayat.js.
 // ================================================================
 
 const NOMOR_WHATSAPP = '628813373340'; // 0881-3373-340 ditulis dengan kode negara 62
