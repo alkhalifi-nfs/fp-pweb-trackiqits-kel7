@@ -139,7 +139,7 @@ Angka lengkap ada di `data/sesi.json`. Halaman Sesi, Detail sesi, Rekor, dan Liv
 
 ## 5. Desain
 
-- **Sumber:** Figma tim "TrackIQ ITS - Revisi UI v2". Tautannya ada di grup tim dan sengaja tidak ditaruh di repo publik.
+- **Sumber:** Figma tim "Redesign TrackIQ ITS". Tautannya ada di grup tim dan sengaja tidak ditaruh di repo publik.
 - Figma menggambar **Beranda, Produk, dan Pesan unit** untuk desktop 1280 px dan HP 360 px, termasuk keadaan error formulir. Halaman lain memakai warna, huruf, dan komponen yang sama, mengikuti [bagian 8](#8-spesifikasi-halaman).
 
 ### Warna
