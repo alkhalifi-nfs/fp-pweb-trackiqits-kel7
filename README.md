@@ -39,6 +39,8 @@ Situs punya sembilan halaman. Semuanya memakai header, footer, dan gaya dasar ya
 
 ## Struktur repo
 
+Kolom terakhir adalah pemilik file, yaitu anggota yang mengubah dan menjelaskan file itu. Isi awal `img/` dan `data/` disiapkan Nafis saat persiapan repo (catatan Nafis nomor 1 di [AI-LOG.md](AI-LOG.md)).
+
 ```
 fp-pweb-trackiqits-kel7/
 ├── index.html            Beranda                                 Nafis
