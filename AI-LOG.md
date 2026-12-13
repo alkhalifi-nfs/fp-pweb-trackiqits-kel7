@@ -67,6 +67,14 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
   - Gaya tabel yang hanya dipakai Produk (harga di kepala kolom, baris tombol, dan teks pendek di HP) ditaruh di `produk.css`.
   - Produk diperiksa di lebar 360, 768, dan 1280 px, dan tabelnya muat di layar 360 px.
 
+### 6. README untuk pengumpulan (13 Desember 2026)
+
+- **File atau bagian:** `README.md`.
+- **Perintah ke AI (ringkas):** merapikan repo dan melengkapi README untuk pengumpulan: mata kuliah, anggota dan pembagian kerja, halaman situs, dan struktur repo.
+- **Hasil dari AI:**
+  - README ditulis ulang bagian demi bagian dari plan.md bagian 2, 6, dan 8.
+  - Tautan, nama file, pemilik file, dan privasi diperiksa dengan skrip.
+
 ## Daniel
 
 ### 1. Fungsi bersama data.js (8 Desember 2026)
