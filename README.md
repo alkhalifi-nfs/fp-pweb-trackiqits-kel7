@@ -23,6 +23,22 @@ Website ini hanya memakai HTML, CSS, dan JavaScript biasa: tanpa framework, tanp
 
 Setiap anggota menulis, menguji, dan menjelaskan file miliknya sendiri. Aturan lengkapnya ada di [plan.md bagian 2](plan.md#2-pembagian-tugas).
 
+## Halaman situs
+
+Situs punya sembilan halaman. Semuanya memakai header, footer, dan gaya dasar yang sama dari `css/dasar.css` dan `js/menu.js`. Rincian setiap halaman ada di [plan.md bagian 8](plan.md#8-spesifikasi-halaman).
+
+| Halaman | File | Isi | Pembuat |
+|---|---|---|---|
+| Beranda | `index.html` | Pengenalan TrackIQ ITS, alur data dari sensor ke layar HP, rekor lintasan sejauh ini, dua cara pakai, dan pilihan unit | Nafis |
+| Produk | `produk.html` | Daftar unit, tabel perbandingan unit, dan cara memesan | Nafis |
+| Pesan unit | `pesan.html` | Formulir pemesanan unit, atau datang dan menghubungi langsung | Hafidz |
+| Kontak | `kontak.html` | Kontak langsung, lokasi di peta, dan formulir kirim pesan | Hafidz |
+| Cara kerja | `cara-kerja.html` | Empat tahap data dalam sepersepuluh detik, isi setiap sampel data, ukuran di lintasan drag, dan yang terjadi saat sinyal 4G putus | Daniel |
+| Sesi | `sesi.html` | Daftar sesi rekaman, yang terbaru di atas | Daniel |
+| Detail sesi | `sesi-detail.html` | Hasil resmi satu sesi: enam ukuran dan catatan sesi. Sesinya dipilih lewat alamat, misalnya `sesi-detail.html?id=09` | Daniel |
+| Rekor | `rekor.html` | Rekor lintasan untuk enam ukuran, dan perbandingan dua sesi | Daniel |
+| Live | `live.html` | Memutar ulang rekaman sesi seperti data langsung, lengkap dengan simulasi sinyal 4G putus. Sesinya dipilih lewat alamat, misalnya `live.html?sesi=09` | Daniel |
+
 ## Menjalankan di komputer sendiri
 
 Data sesi dibaca dengan `fetch()`, jadi halaman harus dibuka lewat server lokal. Bila file dibuka langsung (alamatnya `file://`), data tidak akan termuat.
