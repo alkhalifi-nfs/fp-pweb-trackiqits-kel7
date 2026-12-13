@@ -77,6 +77,16 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
   - README ditulis ulang bagian demi bagian dari plan.md bagian 2, 6, dan 8.
   - Tautan, nama file, pemilik file, dan privasi diperiksa dengan skrip.
 
+### 7. Riwayat pesanan dan penghapusan plan.md (13 Desember 2026)
+
+- **File atau bagian:** `js/riwayat.js`, `css/riwayat.css`, bagian Riwayat pesanan di `pesan.html`, panggilan penyimpanan di `js/pesan.js`, catatan penyimpanan di `pesan.html` dan `produk.html`, `README.md`, dan penghapusan `plan.md`.
+- **Perintah ke AI (ringkas):** menambah satu fitur penyimpanan data dengan localStorage, karena website tidak memakai database dan dosen meminta ada fitur penyimpanan data. Fitur yang dipilih adalah riwayat pesanan di halaman Pesan unit. plan.md dihapus karena sudah tidak dibutuhkan.
+- **Hasil dari AI:**
+  - Pesanan yang lolos pemeriksaan disimpan di `localStorage` dengan kunci `trackiq-riwayat-pesanan`, sebelum WhatsApp atau email dibuka. Email dan catatan tidak ikut disimpan.
+  - Riwayat tampil sebagai kartu, dengan tombol Hapus per pesanan dan Hapus semua riwayat yang meminta konfirmasi. Isian pengunjung ditulis dengan `textContent`.
+  - Isi `localStorage` yang rusak atau tidak bisa dipakai dianggap kosong, jadi formulir tetap berjalan.
+  - Diuji di browser dengan skrip uji: simpan, baca, hapus, isi rusak, penyimpanan penuh, nama berisi tag HTML, kirim lewat formulir, dan muat ulang halaman. Lebar 360 px tanpa geser ke samping.
+
 ## Daniel
 
 ### 1. Fungsi bersama data.js (8 Desember 2026)
