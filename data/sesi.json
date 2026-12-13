@@ -3,7 +3,7 @@
     "id": "10",
     "nama": "Sesi #10",
     "jenis": "Drag 400 m",
-    "tanggal": null,
+    "tanggal": "2026-11-15",
     "sumber": "RaceBox",
     "catatan": "Waktu 0–100 km/j dan kecepatan puncak dihitung dari rekaman 10 sampel per detik.",
     "rekaman": "data/rekaman-10.json",
