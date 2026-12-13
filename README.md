@@ -5,6 +5,9 @@ Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [tra
 > **Mulai dari [plan.md](plan.md).** Isinya pembagian tugas, fakta resmi (kontak, harga, angka sesi), desain, aturan kode, spesifikasi setiap halaman, dan alur kerja Git.
 
 - **Website:** https://alkhalifi-nfs.github.io/fp-pweb-trackiqits-kel7/
+- **Mata kuliah:** ER234302 Pemrograman Web (M), Semester Gasal 2026/2027, Kelompok 7
+- **Dosen pengampu:** Bintang Nuralamsyah, S.Kom., M.Kom.
+- **Mitra:** TrackIQ ITS ([trackiqits.com](https://trackiqits.com))
 - **Desain:** Figma "TrackIQ ITS - Revisi UI v2" (tautannya ada di grup tim)
 - **Catatan penggunaan AI:** [AI-LOG.md](AI-LOG.md)
 
