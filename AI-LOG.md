@@ -87,15 +87,6 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
   - Isi `localStorage` yang rusak atau tidak bisa dipakai dianggap kosong, jadi formulir tetap berjalan.
   - Diuji di browser dengan skrip uji: simpan, baca, hapus, isi rusak, penyimpanan penuh, nama berisi tag HTML, kirim lewat formulir, dan muat ulang halaman. Lebar 360 px tanpa geser ke samping.
 
-### 8. PROSES.md (13 Desember 2026)
-
-- **File atau bagian:** `PROSES.md`, dan baris `PROSES.md` di pohon README.
-- **Perintah ke AI (ringkas):** membuat PROSES.md berisi persona dan masalahnya, rancangan struktur data, keputusan desain beserta alasannya, serta bug atau kendala beserta cara mengatasinya. Drafnya ditinjau dan direvisi Nafis sebelum dimasukkan.
-- **Hasil dari AI:**
-  - Dua persona fiktif sesuai fokus website: penonton yang melihat hasil race, dan calon pembeli unit.
-  - Struktur data ditulis dari isi `data/sesi.json`, `data/rekaman-XX.json`, dan riwayat pesanan di `localStorage`.
-  - Dua keputusan desain (tanpa database, dan riwayat pesanan di `localStorage`) serta dua bug dari pengerjaan riwayat pesanan.
-
 ## Daniel
 
 ### 1. Fungsi bersama data.js (8 Desember 2026)
