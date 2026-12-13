@@ -8,7 +8,7 @@ Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [tra
 - **Mata kuliah:** ER234302 Pemrograman Web (M), Semester Gasal 2026/2027, Kelompok 7
 - **Dosen pengampu:** Bintang Nuralamsyah, S.Kom., M.Kom.
 - **Mitra:** TrackIQ ITS ([trackiqits.com](https://trackiqits.com))
-- **Desain:** Figma "TrackIQ ITS - Revisi UI v2" (tautannya ada di grup tim)
+- **Desain:** Figma "Redesign TrackIQ ITS" (tautannya ada di grup tim)
 - **Catatan penggunaan AI:** [AI-LOG.md](AI-LOG.md)
 
 ## Anggota dan pembagian kerja
@@ -99,23 +99,3 @@ Data sesi dibaca dengan `fetch()`, jadi halaman harus dibuka lewat server lokal.
 
 1. **VS Code:** pasang ekstensi *Live Server*, klik kanan `index.html`, lalu pilih *Open with Live Server*.
 2. **Python:** buka terminal di folder ini, jalankan `python -m http.server 8000`, lalu buka http://localhost:8000.
-
-## Alur kerja Git
-
-Dosen memeriksa riwayat commit setiap anggota, jadi setiap orang meng-commit pekerjaannya sendiri dari akun GitHub-nya sendiri.
-
-1. Ambil `main` terbaru, lalu buat cabang dengan format `nama/bagian`, misalnya `daniel/live`.
-2. Commit sedikit demi sedikit, satu commit untuk satu perubahan. Pesannya memakai format Conventional Commits berbahasa Indonesia, misalnya `feat(live): tambah menara waktu`.
-3. Kirim cabang ke GitHub, buka pull request ke `main`, periksa sendiri, lalu gabungkan dengan *Create a merge commit*. Cabangnya terhapus otomatis setelah digabung.
-
-Aturan lengkapnya, termasuk contoh pesan commit dan larangan `git push --force` ke `main`, ada di [plan.md bagian 10](plan.md#10-alur-kerja-git).
-
-## Penggunaan AI
-
-AI boleh dipakai, tetapi yang dinilai adalah pemahaman kami. Setiap kode atau isi yang dibuat dengan bantuan AI dicatat di [AI-LOG.md](AI-LOG.md): file yang dikerjakan, alat AI, perintah ke AI, hasilnya, dan yang kami ubah atau periksa. Setiap anggota harus bisa menjelaskan kodenya sendiri saat ujian lisan. Aturannya ada di [plan.md bagian 13](plan.md#13-penggunaan-ai).
-
-## Sumber konten
-
-- Teks, jejak lintasan, dan rekaman RaceBox: website TrackIQ ITS (trackiqits.com).
-- Desain, ikon, grafik kecil, dan ilustrasi unit: Figma "TrackIQ ITS - Revisi UI v2" Kelompok 7.
-- Huruf Archivo dan Big Shoulders Display dari Google Fonts. Peta dari Google Maps.
