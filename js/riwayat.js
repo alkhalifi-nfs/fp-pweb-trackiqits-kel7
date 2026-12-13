@@ -27,7 +27,9 @@ function bacaRiwayat() {
     const teks = localStorage.getItem(KUNCI_RIWAYAT);
     const daftar = JSON.parse(teks);
     if (Array.isArray(daftar)) {
-      return daftar;
+      // Hanya ambil pesanan yang utuh: berupa objek dan punya id teks.
+      // Isi lain (misalnya null atau angka) dilewati agar tidak error.
+      return daftar.filter((pesanan) => pesanan !== null && typeof pesanan === 'object' && typeof pesanan.id === 'string');
     }
   } catch (error) {
     // teks bukan JSON atau localStorage diblokir: anggap kosong
