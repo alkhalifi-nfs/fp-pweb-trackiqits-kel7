@@ -199,15 +199,28 @@ formulir.addEventListener('submit', (event) => {
   }
   elRingkasanGalat.hidden = true;
 
-  // 2. Semua benar: susun pesan lalu buka aplikasi sesuai tombol yang ditekan.
-  //    event.submitter adalah tombol kirim yang ditekan.
+  // 2. Simpan pesanan ke riwayat di browser ini (fungsinya di js/riwayat.js).
+  //    event.submitter adalah tombol kirim yang ditekan. Email dan catatan
+  //    tidak ikut disimpan.
+  const unit = DAFTAR_UNIT[formulir.elements.unit.value];
+  const jumlah = ambilJumlah();
+  tambahPesanan({
+    unit: unit.nama,
+    jumlah: jumlah,
+    total: unit.harga * jumlah,
+    nama: formulir.elements.nama.value.trim(),
+    instansi: formulir.elements.instansi.value.trim(),
+    lewat: event.submitter.value,
+  });
+  tampilkanRiwayat();
+
+  // 3. Susun pesan lalu buka aplikasi sesuai tombol yang ditekan
   const isiPesan = susunPesan();
   if (event.submitter.value === 'whatsapp') {
     // encodeURIComponent mengubah spasi dan baris baru agar aman di alamat (URL)
     window.open('https://wa.me/' + NOMOR_WHATSAPP + '?text=' + encodeURIComponent(isiPesan), '_blank');
     tampilkanBerhasil('Pesan sudah disusun dan dibuka di WhatsApp. Cek isinya, lalu tekan kirim di sana.');
   } else {
-    const unit = DAFTAR_UNIT[formulir.elements.unit.value];
     const subjek = 'Pesanan ' + unit.nama + ' dari website';
     location.href = 'mailto:' + EMAIL_TIM + '?subject=' + encodeURIComponent(subjek) + '&body=' + encodeURIComponent(isiPesan);
     tampilkanBerhasil('Pesan sudah disusun di aplikasi email. Bila aplikasi tidak terbuka, kirim langsung ke ' + EMAIL_TIM + '.');
