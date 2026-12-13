@@ -11,8 +11,6 @@ Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [tra
 - **Desain:** Figma "TrackIQ ITS - Revisi UI v2" (tautannya ada di grup tim)
 - **Catatan penggunaan AI:** [AI-LOG.md](AI-LOG.md)
 
-Website ini hanya memakai HTML, CSS, dan JavaScript biasa: tanpa framework, tanpa proses build, dan tanpa server sendiri.
-
 ## Anggota dan pembagian kerja
 
 | Nama | GitHub | Bagian | File milik |
@@ -85,12 +83,34 @@ fp-pweb-trackiqits-kel7/
 
 Rincian CSS dan script yang dimuat tiap halaman, serta daftar aset di `img/`, ada di [plan.md bagian 6](plan.md#6-folder-dan-file).
 
+## Teknologi
+
+- HTML, CSS, dan JavaScript biasa: tanpa framework, tanpa proses build, dan tanpa server sendiri.
+- Tampilan dibuat untuk layar HP lebih dulu (lebar 360 px), lalu menyesuaikan diri di layar mulai 600 px dan 1024 px.
+- Data sesi dibaca dari file JSON di folder `data/` dengan `fetch()`.
+- Formulir Kontak dan Pesan unit diperiksa langsung di browser. Bila isiannya benar, pesannya dibuka di WhatsApp atau aplikasi email. Website tidak menyimpan data apa pun.
+- Situs dipasang di GitHub Pages dari cabang `main`. Menu Masuk tim membuka halaman login asli di trackiqits.com, jadi area tim tidak dibuat ulang.
+
 ## Menjalankan di komputer sendiri
 
 Data sesi dibaca dengan `fetch()`, jadi halaman harus dibuka lewat server lokal. Bila file dibuka langsung (alamatnya `file://`), data tidak akan termuat.
 
 1. **VS Code:** pasang ekstensi *Live Server*, klik kanan `index.html`, lalu pilih *Open with Live Server*.
 2. **Python:** buka terminal di folder ini, jalankan `python -m http.server 8000`, lalu buka http://localhost:8000.
+
+## Alur kerja Git
+
+Dosen memeriksa riwayat commit setiap anggota, jadi setiap orang meng-commit pekerjaannya sendiri dari akun GitHub-nya sendiri.
+
+1. Ambil `main` terbaru, lalu buat cabang dengan format `nama/bagian`, misalnya `daniel/live`.
+2. Commit sedikit demi sedikit, satu commit untuk satu perubahan. Pesannya memakai format Conventional Commits berbahasa Indonesia, misalnya `feat(live): tambah menara waktu`.
+3. Kirim cabang ke GitHub, buka pull request ke `main`, periksa sendiri, lalu gabungkan dengan *Create a merge commit*. Cabangnya terhapus otomatis setelah digabung.
+
+Aturan lengkapnya, termasuk contoh pesan commit dan larangan `git push --force` ke `main`, ada di [plan.md bagian 10](plan.md#10-alur-kerja-git).
+
+## Penggunaan AI
+
+AI boleh dipakai, tetapi yang dinilai adalah pemahaman kami. Setiap kode atau isi yang dibuat dengan bantuan AI dicatat di [AI-LOG.md](AI-LOG.md): file yang dikerjakan, alat AI, perintah ke AI, hasilnya, dan yang kami ubah atau periksa. Setiap anggota harus bisa menjelaskan kodenya sendiri saat ujian lisan. Aturannya ada di [plan.md bagian 13](plan.md#13-penggunaan-ai).
 
 ## Status
 
