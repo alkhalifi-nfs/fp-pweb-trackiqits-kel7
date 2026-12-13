@@ -71,3 +71,93 @@ function hapusSemuaRiwayat() {
     // localStorage tidak bisa dipakai: tidak ada yang perlu dihapus
   }
 }
+
+
+// ---------- Menampilkan riwayat ----------
+
+const elDaftarRiwayat = document.querySelector('#daftar-riwayat');
+const elRiwayatKosong = document.querySelector('#riwayat-kosong');
+const tombolHapusSemua = document.querySelector('#hapus-semua-riwayat');
+const elJudulRiwayat = document.querySelector('#judul-riwayat');
+
+// Membuat elemen baru berisi teks. Teks diisi dengan textContent, jadi
+// isian pengunjung seperti "<b>" tampil apa adanya, tidak jadi HTML.
+function buatElemen(tag, kelas, teks) {
+  const elemen = document.createElement(tag);
+  if (kelas !== '') {
+    elemen.className = kelas;
+  }
+  elemen.textContent = teks;
+  return elemen;
+}
+
+// Menyusun satu kartu (li) untuk satu pesanan
+function buatKartu(pesanan) {
+  const kartu = buatElemen('li', 'kartu-riwayat', '');
+
+  // Baris atas: tanggal kirim dan aplikasi yang dipakai
+  const kepala = buatElemen('div', 'kartu-riwayat-kepala', '');
+  const tanggal = new Date(pesanan.waktu).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  const waktu = buatElemen('time', '', tanggal);
+  waktu.dateTime = pesanan.waktu;
+  const lewat = pesanan.lewat === 'whatsapp' ? 'WhatsApp' : 'Email';
+  kepala.append(waktu, buatElemen('span', 'saluran', 'Lewat ' + lewat));
+
+  // Unit, jumlah, dan perkiraan total
+  const unit = buatElemen('p', 'kartu-riwayat-unit', '');
+  unit.append(buatElemen('b', '', pesanan.unit), ' × ' + pesanan.jumlah);
+  const harga = buatElemen('p', 'harga', '');
+  const total = Number(pesanan.total).toLocaleString('id-ID');
+  harga.append(buatElemen('span', 'harga-rp', 'Rp'), ' ', buatElemen('b', 'angka-s', total));
+
+  // Pemesan, ditambah instansi bila diisi
+  let pemesan = 'Atas nama ' + pesanan.nama;
+  if (pesanan.instansi) {
+    pemesan += ', ' + pesanan.instansi;
+  }
+
+  const tombolHapus = buatElemen('button', 'tombol tombol-garis tombol-kecil hapus-riwayat', 'Hapus');
+  tombolHapus.type = 'button';
+  tombolHapus.dataset.id = pesanan.id;
+  tombolHapus.setAttribute('aria-label', 'Hapus pesanan ' + pesanan.unit + ', ' + tanggal);
+
+  kartu.append(kepala, unit, harga, buatElemen('p', 'catatan', pemesan), tombolHapus);
+  return kartu;
+}
+
+// Menggambar ulang daftar riwayat dari data di localStorage
+function tampilkanRiwayat() {
+  const daftar = bacaRiwayat();
+  elDaftarRiwayat.textContent = ''; // kosongkan daftar lama
+  for (const pesanan of daftar) {
+    elDaftarRiwayat.appendChild(buatKartu(pesanan));
+  }
+  // Keterangan kosong hanya tampil bila belum ada pesanan,
+  // tombol hapus semua hanya tampil bila ada pesanan
+  elRiwayatKosong.hidden = daftar.length > 0;
+  tombolHapusSemua.hidden = daftar.length === 0;
+}
+
+// Tombol Hapus di setiap kartu. Satu pendengar di daftar cukup untuk
+// semua kartu: closest() mencari tombol hapus yang diklik.
+elDaftarRiwayat.addEventListener('click', (event) => {
+  const tombol = event.target.closest('.hapus-riwayat');
+  if (tombol === null) {
+    return;
+  }
+  hapusPesanan(tombol.dataset.id);
+  tampilkanRiwayat();
+  elJudulRiwayat.focus(); // tombolnya sudah hilang, pindahkan fokus ke judul
+});
+
+// Tombol Hapus semua riwayat, dengan pertanyaan konfirmasi dulu
+tombolHapusSemua.addEventListener('click', () => {
+  if (window.confirm('Hapus semua riwayat pesanan di browser ini?')) {
+    hapusSemuaRiwayat();
+    tampilkanRiwayat();
+    elJudulRiwayat.focus();
+  }
+});
+
+// Saat halaman dibuka, tampilkan riwayat yang sudah tersimpan
+tampilkanRiwayat();

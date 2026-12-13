@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/dasar.css">
   <link rel="stylesheet" href="css/formulir.css">
   <link rel="stylesheet" href="css/pesan.css">
+  <link rel="stylesheet" href="css/riwayat.css">
 </head>
 <body>
   <header class="kepala">
@@ -178,6 +179,20 @@
       </div>
     </section>
 
+    <!-- Riwayat pesanan: kartunya disusun js/riwayat.js dari localStorage -->
+    <section class="bagian riwayat-pesanan latar-terang" id="riwayat" aria-labelledby="judul-riwayat">
+      <div class="wadah">
+        <div class="kepala-riwayat">
+          <div>
+            <h2 class="judul-sedang" id="judul-riwayat" tabindex="-1">Riwayat pesanan</h2>
+            <p class="catatan">Pesanan yang kamu kirim dari halaman ini disimpan di browser ini saja, tidak dikirim ke server.</p>
+          </div>
+          <button class="tombol tombol-garis tombol-kecil" type="button" id="hapus-semua-riwayat" hidden>Hapus semua riwayat</button>
+        </div>
+        <p class="riwayat-kosong" id="riwayat-kosong">Belum ada pesanan tersimpan.</p>
+        <ol class="daftar-riwayat" id="daftar-riwayat"></ol>
+      </div>
+    </section>
     <section class="bagian latar-beton" aria-labelledby="judul-lokasi">
       <div class="wadah lokasi">
         <h2 class="judul-sedang" id="judul-lokasi">Datang atau hubungi langsung</h2>
