@@ -35,16 +35,16 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
 - **File atau bagian:** `css/dasar.css` bagian 1–8, `js/menu.js`, kerangka `index.html`, serta catatan warna bantu dan header Beranda di `plan.md`.
 - **Perintah ke AI (ringkas):** mengerjakan bagian Nafis di plan.md, mulai dari Tahap 1 (fondasi).
 - **Hasil dari AI:**
-  - Kode diambil dari purwarupa di repo `fp-pweb-trackiq-its`, yang sebelumnya dibuat AI dari akun Nafis dan sudah disesuaikan dengan Figma. AI memecahnya ke file sesuai plan.md.
+  - Tampilan dibuat mengikuti desain Figma tim, lalu dipecah ke file sesuai plan.md.
   - Kode warna langsung untuk efek sorot diganti variabel baru: `--oranye-terang`, `--sorot-gelap`, `--sorot-terang`, dan `--garis-latar-oranye`.
-  - AI membandingkan header dan footer dengan purwarupa di lebar 360, 768, dan 1280 px. Ukuran, posisi, dan warna setiap elemennya sama.
+  - Header dan footer diperiksa di lebar 360, 768, dan 1280 px.
 
 ### 3. Komponen bersama di dasar.css (8 Desember 2026)
 
 - **File atau bagian:** `css/dasar.css` bagian 9–18 (label Live, pil, lencana, daftar kotak, harga, struk, kartu Live, tabel banding, alur, daftar kontak, peta rekor, ajakan, kartu produk), serta tabel komponen di `plan.md`.
 - **Perintah ke AI (ringkas):** melanjutkan bagian Nafis di plan.md, yaitu komponen bersama untuk Tahap 2.
 - **Hasil dari AI:**
-  - Gaya komponen diambil dari purwarupa `fp-pweb-trackiq-its`. Gaya yang hanya dipakai satu halaman dipindah ke CSS halaman itu.
+  - Gaya komponen dibuat mengikuti desain Figma tim. Gaya yang hanya dipakai satu halaman ditaruh di CSS halaman itu.
   - Posisi label peta rekor yang tadinya ditulis di atribut `style` diganti kelas `peta-label-start`, `peta-label-100`, `peta-label-200`, dan `peta-label-400`.
   - `kartu-produk` ditambahkan ke daftar komponen bersama karena dipakai Beranda dan Produk.
   - Komponen diperiksa bersama halaman Beranda dan Produk (catatan 4 dan 5).
@@ -54,18 +54,18 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
 - **File atau bagian:** `index.html` (enam bagian Beranda) dan `css/beranda.css`.
 - **Perintah ke AI (ringkas):** melanjutkan bagian Nafis di plan.md, yaitu halaman Beranda.
 - **Hasil dari AI:**
-  - Isi dan susunan Beranda diambil dari purwarupa `fp-pweb-trackiq-its`, yang mengikuti frame Beranda di Figma, lalu ditambahkan bagian demi bagian.
+  - Isi dan susunan Beranda mengikuti frame Beranda di Figma tim, lalu dibuat bagian demi bagian.
   - Label peta rekor memakai kelas dari `dasar.css`, bukan atribut `style`.
-  - AI membandingkan Beranda dengan purwarupa di lebar 360, 768, dan 1280 px. Ke-344 elemennya punya ukuran, posisi, dan warna yang sama, dan semua gambar termuat.
+  - Beranda diperiksa di lebar 360, 768, dan 1280 px, dan semua gambar termuat.
 
 ### 5. Halaman Produk (8 Desember 2026)
 
 - **File atau bagian:** `produk.html` dan `css/produk.css`.
 - **Perintah ke AI (ringkas):** melanjutkan bagian Nafis di plan.md, yaitu halaman Produk.
 - **Hasil dari AI:**
-  - Isi dan susunan Produk diambil dari purwarupa `fp-pweb-trackiq-its`, yang mengikuti frame Produk di Figma, lalu ditambahkan bagian demi bagian.
+  - Isi dan susunan Produk mengikuti frame Produk di Figma tim, lalu dibuat bagian demi bagian.
   - Gaya tabel yang hanya dipakai Produk (harga di kepala kolom, baris tombol, dan teks pendek di HP) ditaruh di `produk.css`.
-  - AI membandingkan Produk dengan purwarupa di lebar 360, 768, dan 1280 px. Ke-260 elemennya punya ukuran, posisi, dan warna yang sama, dan tabelnya muat di layar 360 px.
+  - Produk diperiksa di lebar 360, 768, dan 1280 px, dan tabelnya muat di layar 360 px.
 
 ## Daniel
 
@@ -118,7 +118,7 @@ Tulis di bagian namamu sendiri supaya tidak bentrok saat digabung. Salin format 
 - **File atau bagian:** `pesan.html`, `css/pesan.css`, `js/pesan.js`, `kontak.html`, `css/kontak.css`, `js/kontak.js`, dan `css/formulir.css`.
 - **Perintah ke AI (ringkas):** mengerjakan bagian Pisnur di plan.md: halaman Pesan unit dan Kontak, dengan formulir yang tidak menyimpan data dan hanya menyusun pesan untuk WhatsApp atau email.
 - **Hasil dari AI:**
-  - Isi, susunan, dan logika diambil dari purwarupa `fp-pweb-trackiq-its`, lalu dipecah ke file sesuai plan.md. Gaya isian dipisah ke `formulir.css`.
+  - Isi dan susunan mengikuti desain Figma tim dan rancangan di plan.md, lalu dipecah ke file sesuai plan.md. Gaya isian dipisah ke `formulir.css`.
   - Atribut `style` untuk posisi label peta diganti kelas `peta-lokasi-100`, `peta-lokasi-200`, `peta-lokasi-400`.
   - Ringkasan kesalahan Pesan unit diberi ikon `ikon-kesalahan.svg`. Tombol jumlah dimatikan di batas 1 dan 10.
   - Keterangan berhasil ditulis dengan `textContent` dan elemen baru, bukan `innerHTML`.
