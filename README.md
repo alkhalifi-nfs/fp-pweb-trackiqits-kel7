@@ -13,15 +13,15 @@ Final project mata kuliah Pemrograman Web ITS, Kelompok 7. Redesain website [tra
 
 Website ini hanya memakai HTML, CSS, dan JavaScript biasa: tanpa framework, tanpa proses build, dan tanpa server sendiri.
 
-## Tim
+## Anggota dan pembagian kerja
 
-| Anggota | Bagian |
-|---|---|
-| Nafis | Fondasi tampilan (warna, huruf, header, footer, komponen bersama), Beranda, Produk |
-| Daniel | Cara kerja, Sesi, Detail sesi, Rekor dan bandingkan sesi, Live |
-| Pisnur | Kontak, Pesan unit |
+| Nama | GitHub | Bagian | File milik |
+|---|---|---|---|
+| Muhammad Nafis Al Khalifi | [alkhalifi-nfs](https://github.com/alkhalifi-nfs) | Fondasi tampilan (warna, huruf, header, footer, tombol, komponen bersama), Beranda, Produk, pengaturan repo | `css/dasar.css`, `js/menu.js`, `index.html`, `css/beranda.css`, `produk.html`, `css/produk.css`, `README.md` |
+| Daniel Dhaniswara | [Danieldd28](https://github.com/Danieldd28) | Cara kerja, Sesi, Detail sesi, Rekor dan bandingkan sesi, Live | `cara-kerja.html`, `css/cara-kerja.css`, `sesi.html`, `sesi-detail.html`, `rekor.html`, `css/sesi.css`, `live.html`, `css/live.css`, `js/data.js`, `js/sesi.js`, `js/sesi-detail.js`, `js/rekor.js`, `js/live.js`, folder `data/` |
+| Hafidz Nur Ikhsan Isnaeni (Pisnur) | [CPisnur](https://github.com/CPisnur) | Kontak, Pesan unit, dan gaya formulir | `kontak.html`, `css/kontak.css`, `js/kontak.js`, `pesan.html`, `css/pesan.css`, `js/pesan.js`, `css/formulir.css` |
 
-Daftar file milik setiap anggota ada di [plan.md bagian 2](plan.md#2-pembagian-tugas).
+Setiap anggota menulis, menguji, dan menjelaskan file miliknya sendiri. Aturan lengkapnya ada di [plan.md bagian 2](plan.md#2-pembagian-tugas).
 
 ## Menjalankan di komputer sendiri
 
