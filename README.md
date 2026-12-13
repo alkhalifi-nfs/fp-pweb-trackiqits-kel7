@@ -112,16 +112,6 @@ Aturan lengkapnya, termasuk contoh pesan commit dan larangan `git push --force` 
 
 AI boleh dipakai, tetapi yang dinilai adalah pemahaman kami. Setiap kode atau isi yang dibuat dengan bantuan AI dicatat di [AI-LOG.md](AI-LOG.md): file yang dikerjakan, alat AI, perintah ke AI, hasilnya, dan yang kami ubah atau periksa. Setiap anggota harus bisa menjelaskan kodenya sendiri saat ujian lisan. Aturannya ada di [plan.md bagian 13](plan.md#13-penggunaan-ai).
 
-## Status
-
-Semua tahap ditargetkan selesai 8 Desember 2026 sebelum pukul 23.59. Rinciannya ada di [plan.md bagian 3](plan.md#3-tahapan-kerja).
-
-- [x] Tahap 0: repo, plan.md, aset gambar dan data (8 Desember 2026)
-- [x] Tahap 1: fondasi tampilan dan GitHub Pages (8 Desember 2026)
-- [ ] Tahap 2: semua halaman (Beranda dan Produk selesai 8 Desember 2026)
-- [ ] Tahap 3: gabung dan uji silang
-- [ ] Tahap 4: cek website online, AI-LOG.md, lalu kumpulkan tugas
-
 ## Sumber konten
 
 - Teks, jejak lintasan, dan rekaman RaceBox: website TrackIQ ITS (trackiqits.com).
