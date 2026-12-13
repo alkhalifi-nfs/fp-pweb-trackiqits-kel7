@@ -75,6 +75,7 @@ fp-pweb-trackiqits-kel7/
 │   └── rekaman-10.json   rekaman RaceBox Sesi #10                Daniel
 ├── img/                  gambar, ikon, ilustrasi, dan grafik     semua anggota
 ├── README.md             halaman ini                             Nafis
+├── PROSES.md             persona, data, keputusan, dan kendala   Nafis
 ├── AI-LOG.md             catatan penggunaan AI                   tiap anggota
 ├── .gitattributes        akhir baris LF untuk semua file         Nafis
 └── .gitignore            file yang tidak ikut ke Git             Nafis
